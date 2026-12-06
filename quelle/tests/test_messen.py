@@ -14,7 +14,7 @@ try:
   br=p.chromium.launch(executable_path=CHROME); pg=br.new_page(viewport={'width':1440,'height':900}); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)))
   pg.goto(URL); pg.wait_for_timeout(700); leeren(pg); pg.keyboard.press('Escape')
   pg.click('#tools [data-instr-btn]'); pg.wait_for_timeout(120)
-  check('Messen: Auswahl mit vier Werkzeugen',pg.locator('#drawPop [data-instr] span').all_inner_texts()[:4]==['Lineal','Geodreieck','Winkelmesser','Zirkel'])
+  check('Werkzeuge: Auswahl mit fünf Werkzeugen',pg.locator('#drawPop [data-instr] span').all_inner_texts()[:5]==['Lineal','Geodreieck','Winkelmesser','Zirkel','Schablone'])
   pg.click('#drawPop [data-instr="lineal"]'); pg.wait_for_timeout(150)
   check('Lineal erscheint, Knopf gedrückt',pg.locator('#instr [data-ih="move"]').count()==1 and pg.get_attribute('#tools [data-instr-btn]','aria-pressed')=='true')
   B=pg.locator('#instr rect[data-ih="move"]').bounding_box()
@@ -69,6 +69,15 @@ try:
   zieh(pg,[(a['x']+a['width']/2,a['y']+a['height']/2),(b['x']+b['width']/2,b['y']+8)],steps=10)
   check('Winkelmesser: Schenkel auf 90°',pg.locator('#instr .iDeg').text_content()=='90°',pg.locator('#instr .iDeg').text_content())
   zeige(pg,'geo'); check('Geodreieck erscheint',pg.locator('#instr path[data-ih="move"]').count()==1)
+  # Schablone: Strich nah am Stern-Umriss folgt dem Stern mit spitzen Zacken
+  zeige(pg,'schablone'); check('Menü heißt „Werkzeuge“, Schablone erscheint',pg.locator('#tools [data-instr-btn] span').inner_text()=='Werkzeuge' and pg.locator('#instr path[data-ih="move"]').count()==1)
+  b=pg.locator('#instr path[data-ih="move"]').bounding_box(); k=b['width']/(17*37.8)
+  sx,sy=b['x']+b['width']/2+6.4*37.8*k, b['y']+(2.15*37.8+0.06*1.15*37.8)*k; R=1.15*37.8*k
+  pg.click('#tools [data-tool="stifte"]'); pg.wait_for_timeout(80); pg.keyboard.press('Escape')
+  pts=[(sx+R*0.8*math.cos(math.radians(-90+i*11)),sy+R*0.8*math.sin(math.radians(-90+i*11))) for i in range(34)]
+  zieh(pg,pts,steps=3)
+  P=letzter(pg)['pts']; cw=sum(q[0] for q in P)/len(P); ch=sum(q[1] for q in P)/len(P); d=[math.hypot(q[0]-cw,q[1]-ch) for q in P]
+  check('Strich an der Schablone: Stern mit spitzen Zacken',max(d)>40 and min(d)<24,str((min(d),max(d))))
   pg.click('#instr [data-ih="close"]'); pg.wait_for_timeout(100); check('Schließen-Knopf blendet aus',pg.locator('#instr *').count()==0)
   check('Keine Fehler',not errs,str(errs))
   br.close()

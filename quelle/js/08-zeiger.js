@@ -116,7 +116,10 @@ svg.addEventListener('pointermove',e=>{
     /* Stift: alle Zwischenwerte nutzen (das iPad misst den Pencil viel öfter, als der Bildschirm Ereignisse meldet) */
     const evs=a.pr&&e.getCoalescedEvents?(e.getCoalescedEvents()||[]):[]; let added=false;
     for(const ev of (evs.length?evs:[e])){
-      let p=toWorld(ev.clientX,ev.clientY); const l=a.pts[a.pts.length-1]; if(a.guide) p=a.guide(p);
+      let p=toWorld(ev.clientX,ev.clientY); const l=a.pts[a.pts.length-1];
+      if(a.guide&&a.guide.multi){ const Q=a.guide.multi(p), f=a.ws[a.ws.length-1];   /* Schablone: dem Umriss mit allen Ecken folgen */
+        for(const q of Q){ const z=a.pts[a.pts.length-1]; if(Math.hypot(q.x-z[0],q.y-z[1])*view.k<0.8) continue; a.pts.push([r(q.x),r(q.y)]); a.ws.push(f); added=true; } continue; }
+      if(a.guide) p=a.guide(p);
       if(Math.hypot(p.x-l[0],p.y-l[1])*view.k<(a.pr?1.4:2)) continue;
       if(a.pr){ const target=pressW(ev.pressure>0?ev.pressure:a.lp||0.25,ev); a.lp=ev.pressure>0?ev.pressure:a.lp; a.f=a.f*0.62+target*0.38; a.ws.push(r2(a.f)); }
       else if(VARW.has(a.tool)){ const now=performance.now(), v=Math.hypot(ev.clientX-a.lx,ev.clientY-a.ly)/Math.max(1,now-a.t);

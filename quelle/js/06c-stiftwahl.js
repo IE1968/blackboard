@@ -14,6 +14,7 @@ const PEN_ICON={
   geo:'<path d="M3 8h18L12 17z"/><path d="M8.5 8a3.5 3.5 0 007 0"/>',
   winkel:'<path d="M3 17a9 9 0 0118 0z"/><path d="M12 17l5-6M7 17a5 5 0 011.2-3.2"/>',
   zirkel:'<path d="M12 3v3M12 6l-5 14M12 6l5 14"/><circle cx="12" cy="6" r="1.6"/><path d="M5 17a8 8 0 0014 0" stroke-dasharray="2 2"/>',
+  schablone:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M8 9.2l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L5.1 11.3l2-.3z"/><path d="M17.5 8.5a3 3 0 100 6 3.6 3.6 0 010-6z"/>',
   spray:'<rect x="6" y="9" width="8" height="12" rx="1.5"/><path d="M8 9V6h4v3"/><path d="M17 5h.01M19.5 7.5h.01M19.5 3h.01M22 5.5h.01" stroke-width="2.2"/>'
 };
 function drawBtnSync(){   /* Knopfbild und -titel folgen dem gewählten Stift bzw. Pinsel */
@@ -25,9 +26,9 @@ function drawBtnSync(){   /* Knopfbild und -titel folgen dem gewählten Stift bz
 function closeDrawPop(){ const p=$('drawPop'); if(p.hidden) return; p.hidden=true; document.querySelectorAll('[aria-haspopup][aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false')); }
 function openDrawPop(g,anchor){
   const p=$('drawPop'); if(!p.hidden&&p.dataset.g===g){ closeDrawPop(); return; }
-  closeDrawPop(); p.dataset.g=g; p.setAttribute('aria-label',g==='stifte'?'Stift wählen':g==='messen'?'Messwerkzeug wählen':'Pinsel wählen');
+  closeDrawPop(); p.dataset.g=g; p.setAttribute('aria-label',g==='stifte'?'Stift wählen':g==='messen'?'Werkzeug wählen':'Pinsel wählen');
   const it=(attr,v,name,on)=>`<button type="button" role="menuitemradio" ${attr}="${v}" aria-checked="${on}"><svg viewBox="0 0 24 24" aria-hidden="true">${PEN_ICON[v]||''}</svg><span>${name}</span></button>`;
-  p.innerHTML=g==='messen'?`<div class="dpH">Messen</div>`+Object.keys(INSTR).map(v=>it('data-instr',v,INSTR[v],!!instr&&instr.k===v)).join('')+(instr?`<button type="button" data-instr="aus" class="dpAus"><span>Ausblenden</span></button>`:'')+`<div class="dpTipp">An einer Kante entlang zeichnen: Der Strich wird exakt gerade bzw. rund.</div>`
+  p.innerHTML=g==='messen'?`<div class="dpH">Werkzeuge</div>`+Object.keys(INSTR).map(v=>it('data-instr',v,INSTR[v],!!instr&&instr.k===v)).join('')+(instr?`<button type="button" data-instr="aus" class="dpAus"><span>Ausblenden</span></button>`:'')+`<div class="dpTipp">An einer Kante oder einem Umriss entlang zeichnen: Der Strich folgt ihr exakt.</div>`
     :`<div class="dpH">${g==='stifte'?'Stifte':'Pinsel'}</div>`+GROUPS_DRAW[g].map(v=>it('data-var',v,DRAW[v],tool===v)).join('');
   p.hidden=false; anchor.setAttribute('aria-expanded','true');
   const a=anchor.getBoundingClientRect(), w=p.offsetWidth, h=p.offsetHeight, up=a.top>innerHeight/2;
