@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-MPn5A2f+fpNO085UYvPpCNwvTezJcPM5zMlvASkfOuM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co http://127.0.0.1:* ws://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-D3h4z9qFG34Xbv4AffSMWZjo6xpPJ98xPRjKKy1tukY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co http://127.0.0.1:* ws://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Skizix</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#18181A">
@@ -923,6 +923,25 @@ body.eng3:not(.nolabels) #boardName{width:96px;min-width:70px}
 #drawPop svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #tools [data-tool="stifte"] svg{color:var(--ink)}
 #tools [data-tool="pinsel"] svg{color:var(--c-coral)}
+
+/* Messwerkzeuge */
+#instr{--iInk:#1c2a2e}
+.dark #instr{--iInk:#eef3f3}
+#instr .iBody{fill:rgba(255,255,255,.62);stroke:var(--iInk);stroke-width:1;stroke-opacity:.55;cursor:grab}
+#stage.dark #instr .iBody{fill:rgba(40,42,48,.62)}
+#instr .iTick{stroke:var(--iInk);stroke-width:.8;fill:none;pointer-events:none}
+#instr text{fill:var(--iInk);font:600 11px 'Plus Jakarta Sans',system-ui,sans-serif;text-anchor:middle;pointer-events:none;user-select:none}
+#instr .iSm{font-size:8.5px;font-weight:500}
+#instr .iDeg{font-size:13px;font-weight:700;fill:var(--accent)}
+#instr .iGrip{fill:var(--accent);fill-opacity:.92;stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;cursor:pointer}
+#instr .iIco{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#instr .iDot{fill:#fff}
+#instr .iArm{stroke:var(--accent);stroke-width:1.6;vector-effect:non-scaling-stroke;pointer-events:none}
+#instr .iArc{fill:none;stroke:var(--accent);stroke-width:1.2;vector-effect:non-scaling-stroke;pointer-events:none}
+#instr .iCirc{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:6 5;vector-effect:non-scaling-stroke;pointer-events:none}
+#instr [data-ih="move"]{cursor:grab}
+#drawPop .dpAus{font-size:14px;opacity:.85;justify-content:center;border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:2px}
+#drawPop .dpTipp{font-size:12px;line-height:1.35;opacity:.7;padding:6px 10px 4px;max-width:230px}
 </style>
 </head>
 <body>
@@ -935,7 +954,7 @@ body.eng3:not(.nolabels) #boardName{width:96px;min-width:70px}
       <button class="tb" data-tool="shape" title="Form: nur Formen auswählen und bearbeiten (Farbe, Reihenfolge, Gruppe) (F)"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="11" height="9" rx="1.500"/><circle cx="15.500" cy="15.500" r="4.500"/></svg><span>Form</span></button>
       <button class="tb" data-tool="stifte" title="Stifte: Bleistift, Kugelschreiber, Füller, Formstift (Taste S)" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg><span>Stift</span></button>
       <button class="tb" data-tool="pinsel" title="Pinsel: Aquarell, Borstenpinsel, Kreide, Kalligrafie, Sprühpinsel (Taste P)" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M19 4l1.5 1.5-8 9-2.5 1 1-2.5zM9.5 16.5c-2 0-3 1.2-3 2.3S5.5 20 4 20c2.5 1 6.5.5 6.5-2.5"/></svg><span>Pinsel</span></button>
-      <button class="tb" data-tool="marker" title="Marker: breit und durchscheinend (Taste M)"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-8 8H7v-5zM4 21h9"/></svg><span>Marker</span></button>
+      <button class="tb" data-tool="marker" title="Marker: breit und durchscheinend (Taste M)"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-8 8H7v-5zM4 21h9"/></svg><span>Marker</span></button><button class="tb" data-instr-btn aria-pressed="false" aria-haspopup="true" aria-expanded="false" title="Messen: Lineal, Geodreieck, Winkelmesser, Zirkel (Taste L)"><svg viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="1.5" transform="rotate(-30 12 12)"/><path d="M7.5 13.8l-1-1.7M10.5 12l-1.5-2.6M13.5 10.3l-1-1.7M16.5 8.6l-1.5-2.6" transform="translate(0 1.5)"/></svg><span>Messen</span></button>
       <button class="tb" data-tool="text" title="Text setzen (T)"><svg viewBox="0 0 24 24"><path d="M5 6h14M12 6v13M9 19h6"/></svg><span>Text</span></button>
       <button class="tb" data-tool="erase" title="Radieren (E)"><svg viewBox="0 0 24 24"><path d="M9 19h11M4 14l9-9 6 6-8 8H8z"/></svg><span>Radierer</span></button>
       <button class="tb" data-tool="pan" title="Tafel verschieben (H oder Leertaste halten)"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg><span>Bewegen</span></button>
@@ -1045,7 +1064,7 @@ body.eng3:not(.nolabels) #boardName{width:96px;min-width:70px}
   <div class="msGrid">
     <button type="button" data-tool="stifte" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg><span>Stift</span></button>
     <button type="button" data-tool="pinsel" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4l1.5 1.5-8 9-2.5 1 1-2.5zM9.5 16.5c-2 0-3 1.2-3 2.3S5.5 20 4 20c2.5 1 6.5.5 6.5-2.5"/></svg><span>Pinsel</span></button>
-    <button type="button" data-tool="marker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-8 8H7v-5zM4 21h9"/></svg><span>Marker</span></button>
+    <button type="button" data-tool="marker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-8 8H7v-5zM4 21h9"/></svg><span>Marker</span></button><button type="button" data-instr-btn aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="1.5" transform="rotate(-30 12 12)"/><path d="M7.5 13.8l-1-1.7M10.5 12l-1.5-2.6M13.5 10.3l-1-1.7M16.5 8.6l-1.5-2.6" transform="translate(0 1.5)"/></svg><span>Messen</span></button>
     <button type="button" data-tool="erase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19h11M4 14l9-9 6 6-8 8H8z"/></svg><span>Radierer</span></button>
     <button type="button" data-tool="pan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg><span>Bewegen</span></button>
     <button type="button" data-tool="shape"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="11" height="9" rx="1.5"/><circle cx="15.5" cy="15.5" r="4.5"/></svg><span>Form wählen</span></button>
@@ -1108,7 +1127,7 @@ body.eng3:not(.nolabels) #boardName{width:96px;min-width:70px}
   </form>
 </div>
 <div id="tplDlg" hidden role="dialog" aria-modal="true" aria-labelledby="tplTitle"><div id="tplBox" tabindex="-1"><div class="tplHead"><h2 id="tplTitle">Vorlage einfügen</h2><button type="button" id="tplX" class="dlgX" aria-label="Schließen">✕</button></div><div id="tplFilt" role="group" aria-label="Vorlagen filtern"></div><div id="tplGrid"></div><div class="dlgBtns"><button type="button" class="pb" id="tplClose">Schließen</button></div></div></div>
-<div id="keysDlg" hidden role="dialog" aria-modal="true" aria-labelledby="keysTitle"><div id="keysBox" tabindex="-1"><div class="tplHead"><h2 id="keysTitle">Hilfe</h2><button type="button" id="keysX" class="dlgX" aria-label="Schließen">✕</button></div><div class="vpTabs" role="tablist" aria-label="Hilfe"><button type="button" role="tab" data-kt="start" aria-selected="true">Erste Schritte</button><button type="button" role="tab" data-kt="keys" aria-selected="false">Tastenkürzel</button></div><div class="kPane" data-kp="start" role="tabpanel" id="helpStart"></div><div class="kPane" data-kp="keys" role="tabpanel" hidden><h3>Werkzeuge</h3><dl><dt><kbd>V</kbd></dt><dd>Auswählen</dd><dt><kbd>S</kbd></dt><dd>Stifte: Bleistift, Kugelschreiber, Füller, Formstift. Nochmal drücken wechselt zum nächsten Stift.</dd><dt><kbd>P</kbd></dt><dd>Pinsel: Aquarell, Borstenpinsel, Kreide, Kalligrafie, Sprühpinsel. Nochmal drücken wechselt zum nächsten Pinsel.</dd><dt><kbd>M</kbd></dt><dd>Marker</dd><dt><kbd>T</kbd></dt><dd>Text</dd><dt><kbd>E</kbd></dt><dd>Radierer</dd><dt><kbd>H</kbd> oder <kbd>Leertaste</kbd> halten</dt><dd>Tafel verschieben</dd><dt><kbd>0</kbd></dt><dd>Zoom 100 %</dd><dt><kbd>Umschalt</kbd>+<kbd>1</kbd></dt><dd>Alles einpassen</dd></dl><h3>Bearbeiten</h3><dl><dt><kbd>Strg</kbd>+<kbd>Z</kbd> / <kbd>Strg</kbd>+<kbd>Y</kbd></dt><dd>Rückgängig / Wiederholen</dd><dt><kbd>Strg</kbd>+<kbd>C</kbd> <kbd>Strg</kbd>+<kbd>X</kbd> <kbd>Strg</kbd>+<kbd>V</kbd></dt><dd>Kopieren, Ausschneiden, Einfügen</dd><dt><kbd>Strg</kbd>+<kbd>D</kbd></dt><dd>Duplizieren</dd><dt><kbd>Strg</kbd>+<kbd>A</kbd></dt><dd>Alles auswählen</dd><dt><kbd>Strg</kbd>+<kbd>G</kbd> / <kbd>Strg</kbd>+<kbd>⇧</kbd>+<kbd>G</kbd></dt><dd>Gruppieren / Gruppe lösen</dd><dt><kbd>Entf</kbd></dt><dd>Löschen</dd><dt><kbd>Enter</kbd> oder <kbd>F2</kbd></dt><dd>Text der Auswahl bearbeiten</dd><dt><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></dt><dd>Verschieben (mit <kbd>⇧</kbd> pixelgenau)</dd><dt><kbd>Esc</kbd></dt><dd>Auswahl aufheben, Aktion abbrechen</dd></dl><h3>Beim Ziehen</h3><dl><dt><kbd>⇧</kbd></dt><dd>Ecken: frei verformen · Pfeilende: in 45°-Schritten</dd><dt><kbd>Alt</kbd></dt><dd>Ohne Einrasten und Hilfslinien</dd><dt><kbd>Strg</kbd> + Mausrad</dt><dd>Zoomen</dd></dl><h3>Beim Schreiben</h3><dl><dt><kbd>Enter</kbd></dt><dd>Neuer Absatz</dd><dt><kbd>Strg</kbd>+<kbd>Enter</kbd> / <kbd>Esc</kbd></dt><dd>Fertig</dd><dt><kbd>Enter</kbd> in der Mindmap</dt><dd>Fertig (⇧+Enter: neue Zeile)</dd><dt><kbd>Tab</kbd></dt><dd>Tabelle: nächste Zelle · Mindmap: neuer Zweig</dd></dl><h3>Präsentation</h3><dl><dt><kbd>→</kbd> <kbd>Leertaste</kbd></dt><dd>Weiter</dd><dt><kbd>←</kbd></dt><dd>Zurück</dd><dt><kbd>L</kbd></dt><dd>Laserpointer</dd><dt><kbd>A</kbd></dt><dd>Quiz-Lösung zeigen</dd><dt><kbd>Esc</kbd></dt><dd>Beenden</dd></dl><h3>Hilfe</h3><dl><dt><kbd>?</kbd></dt><dd>Diese Übersicht</dd></dl></div><div class="dlgBtns"><button type="button" class="pb" id="keysClose">Schließen</button></div></div></div>
+<div id="keysDlg" hidden role="dialog" aria-modal="true" aria-labelledby="keysTitle"><div id="keysBox" tabindex="-1"><div class="tplHead"><h2 id="keysTitle">Hilfe</h2><button type="button" id="keysX" class="dlgX" aria-label="Schließen">✕</button></div><div class="vpTabs" role="tablist" aria-label="Hilfe"><button type="button" role="tab" data-kt="start" aria-selected="true">Erste Schritte</button><button type="button" role="tab" data-kt="keys" aria-selected="false">Tastenkürzel</button></div><div class="kPane" data-kp="start" role="tabpanel" id="helpStart"></div><div class="kPane" data-kp="keys" role="tabpanel" hidden><h3>Werkzeuge</h3><dl><dt><kbd>V</kbd></dt><dd>Auswählen</dd><dt><kbd>S</kbd></dt><dd>Stifte: Bleistift, Kugelschreiber, Füller, Formstift. Nochmal drücken wechselt zum nächsten Stift.</dd><dt><kbd>P</kbd></dt><dd>Pinsel: Aquarell, Borstenpinsel, Kreide, Kalligrafie, Sprühpinsel. Nochmal drücken wechselt zum nächsten Pinsel.</dd><dt><kbd>M</kbd></dt><dd>Marker</dd><dt><kbd>L</kbd></dt><dd>Messwerkzeug (Lineal, Geodreieck, Winkelmesser, Zirkel) zeigen oder ausblenden</dd><dt><kbd>T</kbd></dt><dd>Text</dd><dt><kbd>E</kbd></dt><dd>Radierer</dd><dt><kbd>H</kbd> oder <kbd>Leertaste</kbd> halten</dt><dd>Tafel verschieben</dd><dt><kbd>0</kbd></dt><dd>Zoom 100 %</dd><dt><kbd>Umschalt</kbd>+<kbd>1</kbd></dt><dd>Alles einpassen</dd></dl><h3>Bearbeiten</h3><dl><dt><kbd>Strg</kbd>+<kbd>Z</kbd> / <kbd>Strg</kbd>+<kbd>Y</kbd></dt><dd>Rückgängig / Wiederholen</dd><dt><kbd>Strg</kbd>+<kbd>C</kbd> <kbd>Strg</kbd>+<kbd>X</kbd> <kbd>Strg</kbd>+<kbd>V</kbd></dt><dd>Kopieren, Ausschneiden, Einfügen</dd><dt><kbd>Strg</kbd>+<kbd>D</kbd></dt><dd>Duplizieren</dd><dt><kbd>Strg</kbd>+<kbd>A</kbd></dt><dd>Alles auswählen</dd><dt><kbd>Strg</kbd>+<kbd>G</kbd> / <kbd>Strg</kbd>+<kbd>⇧</kbd>+<kbd>G</kbd></dt><dd>Gruppieren / Gruppe lösen</dd><dt><kbd>Entf</kbd></dt><dd>Löschen</dd><dt><kbd>Enter</kbd> oder <kbd>F2</kbd></dt><dd>Text der Auswahl bearbeiten</dd><dt><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></dt><dd>Verschieben (mit <kbd>⇧</kbd> pixelgenau)</dd><dt><kbd>Esc</kbd></dt><dd>Auswahl aufheben, Aktion abbrechen</dd></dl><h3>Beim Ziehen</h3><dl><dt><kbd>⇧</kbd></dt><dd>Ecken: frei verformen · Pfeilende: in 45°-Schritten</dd><dt><kbd>Alt</kbd></dt><dd>Ohne Einrasten und Hilfslinien</dd><dt><kbd>Strg</kbd> + Mausrad</dt><dd>Zoomen</dd></dl><h3>Beim Schreiben</h3><dl><dt><kbd>Enter</kbd></dt><dd>Neuer Absatz</dd><dt><kbd>Strg</kbd>+<kbd>Enter</kbd> / <kbd>Esc</kbd></dt><dd>Fertig</dd><dt><kbd>Enter</kbd> in der Mindmap</dt><dd>Fertig (⇧+Enter: neue Zeile)</dd><dt><kbd>Tab</kbd></dt><dd>Tabelle: nächste Zelle · Mindmap: neuer Zweig</dd></dl><h3>Präsentation</h3><dl><dt><kbd>→</kbd> <kbd>Leertaste</kbd></dt><dd>Weiter</dd><dt><kbd>←</kbd></dt><dd>Zurück</dd><dt><kbd>L</kbd></dt><dd>Laserpointer</dd><dt><kbd>A</kbd></dt><dd>Quiz-Lösung zeigen</dd><dt><kbd>Esc</kbd></dt><dd>Beenden</dd></dl><h3>Hilfe</h3><dl><dt><kbd>?</kbd></dt><dd>Diese Übersicht</dd></dl></div><div class="dlgBtns"><button type="button" class="pb" id="keysClose">Schließen</button></div></div></div>
 <div id="pres" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="Präsentation">
   <svg id="presSvg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg>
   <svg id="laserSvg" xmlns="http://www.w3.org/2000/svg"><polyline id="laserTrail" fill="none" stroke="#2f8fff" stroke-opacity=".5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1939,6 +1958,7 @@ function applyView(){
   let g=20*view.k; while(g<12) g*=5;
   gridP.setAttribute('width',g); gridP.setAttribute('height',g);
   gridP.setAttribute('x',r(view.x%g-1.5)); gridP.setAttribute('y',r(view.y%g-1.5)); patShape();
+  try{ if(instr) instrRender(); }catch(e){}   /* Griffe der Messwerkzeuge bleiben gleich groß */
   $('zoomLabel').textContent=Math.round(view.k*100)+' %';
   renderOverlay(); if(editing) placeEditor(); placeProps();
   if(viewNeedsRender()&&!viewRaf) viewRaf=requestAnimationFrame(()=>{ viewRaf=0; if(viewNeedsRender()) render(); });
@@ -2866,6 +2886,10 @@ const PEN_ICON={
   bristle:'<path d="M19 4l1.5 1.5-8 9-2.5 1 1-2.5zM9.5 16.5c-2 0-3 1.2-3 2.3S5.5 20 4 20c2.5 1 6.5.5 6.5-2.5"/>',
   chalk:'<path d="M4 15.5l9.5-9.5 4.5 4.5L8.5 20z"/><path d="M15.5 18.5h.01M19 15h.01M19.5 19.5h.01" stroke-width="2.4"/>',
   callig:'<path d="M4 19c4.5 0 5-4.5 7-7.5s3.5-5 6-5.5"/><path d="M15.5 4.5l4 4-2.5 1-2.5-2.5z"/>',
+  lineal:'<rect x="2" y="8" width="20" height="8" rx="1.5" transform="rotate(-30 12 12)"/><path d="M7.5 13.8l-1-1.7M10.5 12l-1.5-2.6M13.5 10.3l-1-1.7M16.5 8.6l-1.5-2.6" transform="translate(0 1.5)"/>',
+  geo:'<path d="M3 8h18L12 17z"/><path d="M8.5 8a3.5 3.5 0 007 0"/>',
+  winkel:'<path d="M3 17a9 9 0 0118 0z"/><path d="M12 17l5-6M7 17a5 5 0 011.2-3.2"/>',
+  zirkel:'<path d="M12 3v3M12 6l-5 14M12 6l5 14"/><circle cx="12" cy="6" r="1.6"/><path d="M5 17a8 8 0 0014 0" stroke-dasharray="2 2"/>',
   spray:'<rect x="6" y="9" width="8" height="12" rx="1.5"/><path d="M8 9V6h4v3"/><path d="M17 5h.01M19.5 7.5h.01M19.5 3h.01M22 5.5h.01" stroke-width="2.2"/>'
 };
 function drawBtnSync(){   /* Knopfbild und -titel folgen dem gewählten Stift bzw. Pinsel */
@@ -2877,16 +2901,20 @@ function drawBtnSync(){   /* Knopfbild und -titel folgen dem gewählten Stift bz
 function closeDrawPop(){ const p=$('drawPop'); if(p.hidden) return; p.hidden=true; document.querySelectorAll('[aria-haspopup][aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false')); }
 function openDrawPop(g,anchor){
   const p=$('drawPop'); if(!p.hidden&&p.dataset.g===g){ closeDrawPop(); return; }
-  closeDrawPop(); p.dataset.g=g; p.setAttribute('aria-label',g==='stifte'?'Stift wählen':'Pinsel wählen');
-  p.innerHTML=`<div class="dpH">${g==='stifte'?'Stifte':'Pinsel'}</div>`+GROUPS_DRAW[g].map(v=>`<button type="button" role="menuitemradio" data-var="${v}" aria-checked="${tool===v}"><svg viewBox="0 0 24 24" aria-hidden="true">${PEN_ICON[v]}</svg><span>${DRAW[v]}</span></button>`).join('');
+  closeDrawPop(); p.dataset.g=g; p.setAttribute('aria-label',g==='stifte'?'Stift wählen':g==='messen'?'Messwerkzeug wählen':'Pinsel wählen');
+  const it=(attr,v,name,on)=>`<button type="button" role="menuitemradio" ${attr}="${v}" aria-checked="${on}"><svg viewBox="0 0 24 24" aria-hidden="true">${PEN_ICON[v]||''}</svg><span>${name}</span></button>`;
+  p.innerHTML=g==='messen'?`<div class="dpH">Messen</div>`+Object.keys(INSTR).map(v=>it('data-instr',v,INSTR[v],!!instr&&instr.k===v)).join('')+(instr?`<button type="button" data-instr="aus" class="dpAus"><span>Ausblenden</span></button>`:'')+`<div class="dpTipp">An einer Kante entlang zeichnen: Der Strich wird exakt gerade bzw. rund.</div>`
+    :`<div class="dpH">${g==='stifte'?'Stifte':'Pinsel'}</div>`+GROUPS_DRAW[g].map(v=>it('data-var',v,DRAW[v],tool===v)).join('');
   p.hidden=false; anchor.setAttribute('aria-expanded','true');
   const a=anchor.getBoundingClientRect(), w=p.offsetWidth, h=p.offsetHeight, up=a.top>innerHeight/2;
   p.style.left=Math.round(clamp(a.left+a.width/2-w/2,8,innerWidth-w-8))+'px';
   p.style.top=Math.round(up?a.top-h-8:a.bottom+8)+'px';
 }
-$('drawPop').addEventListener('click',e=>{ const b=e.target.closest('[data-var]'); if(!b) return;
+$('drawPop').addEventListener('click',e=>{ const m=e.target.closest('[data-instr]'); if(m){ instrShow(m.dataset.instr==='aus'?null:m.dataset.instr); closeDrawPop(); return; }
+  const b=e.target.closest('[data-var]'); if(!b) return;
   finishEdit(); setTool(b.dataset.var); updateProps(); closeDrawPop(); });
-document.addEventListener('pointerdown',e=>{ if(!e.target.closest('#drawPop,[aria-haspopup][data-tool]')) closeDrawPop(); },true);
+document.addEventListener('pointerdown',e=>{ if(!e.target.closest('#drawPop,[aria-haspopup][data-tool],[data-instr-btn]')) closeDrawPop(); },true);
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-instr-btn]'); if(!b) return; if(b.closest('#moreSheet')){ closeMore(); openDrawPop('messen',$('pbMore')); } else openDrawPop('messen',b); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('drawPop').hidden){ e.preventDefault(); e.stopImmediatePropagation(); closeDrawPop(); } },true);
 addEventListener('resize',closeDrawPop);
 /* ---------- Eigenschaftenleiste ---------- */
@@ -3167,6 +3195,7 @@ svg.addEventListener('pointerdown',e=>{
   try{ svg.setPointerCapture(e.pointerId); }catch(_){}
   const w=toWorld(e.clientX,e.clientY);
   const base={pid:e.pointerId,sx:e.clientX,sy:e.clientY,w0:w,moved:false};
+  if(e.button!==1&&!spaceDown&&instrDown(e,w,base)) return;   /* Lineal, Geodreieck, Winkelmesser, Zirkel */
   if(e.button===1||spaceDown||tool==='pan'){ action={...base,type:'pan',vx:view.x,vy:view.y}; return; }
   const hEl=e.target.closest('[data-h]'), iEl=e.target.closest('#items [data-id]'); let item=iEl?byId(iEl.dataset.id):null;
   if(tool==='shape'&&item&&item.type!=='shape') item=null;   /* Werkzeug Form: nur Formen */
@@ -3174,7 +3203,8 @@ svg.addEventListener('pointerdown',e=>{
   if(DRAW[tool]&&e.pointerType==='pen'&&uiCfg.finger&&!uiCfg.fingerSet){ setUi({finger:false,fingerSet:true}); toast('Stift erkannt: Ab jetzt zeichnet nur der Stift, mit dem Finger verschiebst du die Tafel. Umstellen unter „Ansicht“.'); }
   if(DRAW[tool]){
     const pr=e.pointerType==='pen'&&tool!=='marker'&&uiCfg.press!=='off', f0=pr?pressW(e.pressure||0.25,e):0.45;
-    action={...base,type:'pen',tool,pr,pts:[[r(w.x),r(w.y)]],ws:[r2(f0)],f:f0,t:performance.now(),lx:e.clientX,ly:e.clientY};
+    const gd=instrGuide(w), w1=gd?gd(w):w;   /* nah an einer Kante des Lineals usw.: Strich folgt der Kante */
+    action={...base,type:'pen',tool,pr,guide:gd,pts:[[r(w1.x),r(w1.y)]],ws:[r2(f0)],f:f0,t:performance.now(),lx:e.clientX,ly:e.clientY};
     liveEl=document.createElementNS('http://www.w3.org/2000/svg','g'); liveEl.setAttribute('pointer-events','none');
     liveEl.innerHTML=strokeSVG(Object.assign({pts:action.pts,ws:action.ws},penStyles[tool],{tool:tool==='smart'?'pen':tool}));
     itemsG.appendChild(liveEl); return;
@@ -3222,7 +3252,7 @@ svg.addEventListener('pointermove',e=>{
     /* Stift: alle Zwischenwerte nutzen (das iPad misst den Pencil viel öfter, als der Bildschirm Ereignisse meldet) */
     const evs=a.pr&&e.getCoalescedEvents?(e.getCoalescedEvents()||[]):[]; let added=false;
     for(const ev of (evs.length?evs:[e])){
-      const p=toWorld(ev.clientX,ev.clientY), l=a.pts[a.pts.length-1];
+      let p=toWorld(ev.clientX,ev.clientY); const l=a.pts[a.pts.length-1]; if(a.guide) p=a.guide(p);
       if(Math.hypot(p.x-l[0],p.y-l[1])*view.k<(a.pr?1.4:2)) continue;
       if(a.pr){ const target=pressW(ev.pressure>0?ev.pressure:a.lp||0.25,ev); a.lp=ev.pressure>0?ev.pressure:a.lp; a.f=a.f*0.62+target*0.38; a.ws.push(r2(a.f)); }
       else if(VARW.has(a.tool)){ const now=performance.now(), v=Math.hypot(ev.clientX-a.lx,ev.clientY-a.ly)/Math.max(1,now-a.t);
@@ -3232,6 +3262,7 @@ svg.addEventListener('pointermove',e=>{
     if(added){ liveEl.innerHTML=strokeSVG(Object.assign({pts:a.pts,ws:(a.pr||VARW.has(a.tool))?a.ws:null},penStyles[a.tool],{tool:a.tool==='smart'?'pen':a.tool})); liveDraft(a); }
     return; }
   if(a.type==='erase'){ eraseAt(e); return; }
+  if(a.type==='instr'){ a.moved=true; instrMove(a,w); return; }
   if(!a.moved&&Math.hypot(e.clientX-a.sx,e.clientY-a.sy)<4) return;
   a.moved=true;
   const smart=uiCfg.snap&&!e.altKey, sn=smart?snap:(v=>v), TOL=6/view.k; a.guides=null;
@@ -3447,6 +3478,102 @@ function formstift(pts){
   commit(); render();
   say(r.typ==='linie'?'Linie begradigt.':({ellipse:'Kreis',rect:'Rechteck',tri:'Dreieck',diamond:'Raute'}[r.kind]||'Form')+' erkannt.');
   return true;
+}
+/* ---------- Messen: Lineal, Geodreieck, Winkelmesser, Zirkel ----------
+   Hilfsmittel über der Tafel. Sie gehören nicht zum Board (kein Speichern, kein Export).
+   Ein Strich, der nah an einer Kante (oder am Zirkelkreis) beginnt, folgt ihr exakt. */
+const CM=37.8;   /* 1 cm bei 100 % Zoom */
+const INSTR={lineal:'Lineal',geo:'Geodreieck',winkel:'Winkelmesser',zirkel:'Zirkel'};
+let instr=null, instrLast=null; const instrPos={};
+const instrG=document.createElementNS('http://www.w3.org/2000/svg','g'); instrG.id='instr'; worldG.appendChild(instrG);
+function instrShow(k){
+  if(!k||(instr&&instr.k===k)){ instr=null; }
+  else { if(!instrPos[k]){ const rc=svg.getBoundingClientRect(), c=toWorld(rc.left+rc.width/2,rc.top+rc.height/2);
+      instrPos[k]={k,x:c.x,y:c.y-(k==='geo'?3*CM:k==='winkel'?-2*CM:CM),rot:0,arm:45,r:4*CM}; }
+    instr=instrPos[k]; instrLast=k; }
+  instrRender(); instrBtnSync();
+}
+function instrBtnSync(){ document.querySelectorAll('[data-instr-btn]').forEach(b=>b.setAttribute('aria-pressed',!!instr)); }
+/* lokale Koordinaten (Lineal usw. liegt bei x,y und ist um rot gedreht) */
+function iLoc(p){ const a=-instr.rot*Math.PI/180, dx=p.x-instr.x, dy=p.y-instr.y; return {x:dx*Math.cos(a)-dy*Math.sin(a),y:dx*Math.sin(a)+dy*Math.cos(a)}; }
+function iWld(x,y){ const a=instr.rot*Math.PI/180; return {x:instr.x+x*Math.cos(a)-y*Math.sin(a),y:instr.y+x*Math.sin(a)+y*Math.cos(a)}; }
+function instrGeo(k){   /* Maße je Werkzeug in lokalen Koordinaten */
+  if(k==='lineal'){ const L=15*CM, H=2*CM; return {edges:[[-L/2,0,L/2,0],[-L/2,H,L/2,H]],piv:[0,H/2],rot:[L/2-0.9*CM,H*0.66],cls:[-L/2+0.9*CM,H*0.66]}; }
+  if(k==='geo'){ const S=8*CM; return {edges:[[-S,0,S,0],[-S,0,0,S],[0,S,S,0]],piv:[0,0],rot:[1.1*CM,6.2*CM],cls:[-1.1*CM,6.2*CM]}; }
+  if(k==='winkel'){ const R=6.5*CM, a=instr.arm*Math.PI/180; return {edges:[[-R,0,R,0],[0,0,Math.cos(a)*R*1.25,-Math.sin(a)*R*1.25]],piv:[0,0],rot:[R-0.75*CM,0.45*CM],cls:[-R+0.75*CM,0.45*CM],R}; }
+  return {edges:[],piv:[0,0]};
+}
+const fmtCm=v=>(Math.round(v/CM*10)/10).toLocaleString('de-DE',{minimumFractionDigits:1})+' cm';
+const normDeg=d=>{ d=((d%360)+360)%360; return d>180?d-180:d; };
+function instrRender(){
+  if(!instr){ instrG.innerHTML=''; return; }
+  const k=instr.k, u=1/view.k, G=instrGeo(k), g=(x,y,act,icon)=>`<g data-ih="${act}" transform="translate(${r(x)} ${r(y)}) rotate(${-instr.rot})"><circle r="${r(16*u)}" class="iGrip"/><g transform="scale(${r(u)})">${icon}</g></g>`;
+  const ROT='<path d="M-5 -2a6 6 0 1 1 1.5 6" class="iIco"/><path d="M-7.5 -5.5l2.5 3.5 3.5-2.5" class="iIco"/>', X='<path d="M-5 -5l10 10M5 -5l-10 10" class="iIco"/>';
+  let o='';
+  if(k==='lineal'){ const L=15*CM, H=2*CM;
+    o+=`<rect data-ih="move" x="${r(-L/2)}" y="0" width="${r(L)}" height="${r(H)}" rx="4" class="iBody"/>`;
+    let t=''; for(let i=0;i<=150;i++){ const x=-L/2+i*CM/10, h=i%10===0?0.6*CM:i%5===0?0.42*CM:0.25*CM; t+=`M${r(x)} 0v${r(h)}`; }
+    o+=`<path d="${t}" class="iTick"/>`;
+    for(let i=0;i<=15;i++) o+=`<text x="${r(-L/2+i*CM)}" y="${r(0.95*CM)}" class="iNum">${i}</text>`;
+    o+=`<text x="0" y="${r(1.62*CM)}" class="iDeg">${Math.round(normDeg(instr.rot))}°</text>`;
+  } else if(k==='geo'){ const S=8*CM;
+    o+=`<path data-ih="move" d="M${-S} 0L${S} 0L0 ${S}Z" class="iBody"/>`;
+    let t=''; for(let i=-70;i<=70;i++){ const x=i*CM/10, h=i%10===0?0.55*CM:i%5===0?0.38*CM:0.22*CM; t+=`M${r(x)} 0v${r(h)}`; }
+    const R1=5*CM; for(let d=0;d<=180;d++){ const a=d*Math.PI/180, h=d%10===0?0.5*CM:d%5===0?0.32*CM:0.18*CM, c=Math.cos(a), s=Math.sin(a);
+      t+=`M${r(c*R1)} ${r(s*R1)}L${r(c*(R1-h))} ${r(s*(R1-h))}`; }
+    o+=`<path d="${t}" class="iTick"/><path d="M${-R1} 0A${R1} ${R1} 0 0 0 ${R1} 0" class="iTick" fill="none"/>`;
+    for(let i=-7;i<=7;i++) o+=`<text x="${r(i*CM)}" y="${r(0.9*CM)}" class="iNum">${Math.abs(i)}</text>`;
+    for(let d=10;d<=170;d+=10){ const a=d*Math.PI/180, q=R1-0.85*CM; o+=`<text x="${r(Math.cos(a)*q)}" y="${r(Math.sin(a)*q+0.12*CM)}" class="iNum iSm">${180-d}</text>`; }
+    o+=`<text x="0" y="${r(3.1*CM)}" class="iDeg">${Math.round(normDeg(instr.rot))}°</text>`;
+  } else if(k==='winkel'){ const R=G.R;
+    o+=`<path data-ih="move" d="M${r(-R)} ${r(0.9*CM)}V0A${r(R)} ${r(R)} 0 0 1 ${r(R)} 0V${r(0.9*CM)}Z" class="iBody"/>`;
+    let t=''; for(let d=0;d<=180;d++){ const a=d*Math.PI/180, h=d%10===0?0.6*CM:d%5===0?0.4*CM:0.22*CM, c=Math.cos(a), s=-Math.sin(a); t+=`M${r(c*R)} ${r(s*R)}L${r(c*(R-h))} ${r(s*(R-h))}`; }
+    o+=`<path d="${t}M${r(-R)} 0H${r(R)}M0 0v${r(-0.5*CM)}" class="iTick"/>`;
+    for(let d=0;d<=180;d+=10){ const a=d*Math.PI/180, q=R-0.95*CM; o+=`<text x="${r(Math.cos(a)*q)}" y="${r(-Math.sin(a)*q+0.12*CM)}" class="iNum iSm">${d}</text>`; }
+    const a=instr.arm*Math.PI/180, ex=Math.cos(a)*R*1.25, ey=-Math.sin(a)*R*1.25;
+    o+=`<path d="M0 0L${r(ex)} ${r(ey)}" class="iArm"/><path d="M${r(1.6*CM)} 0A${r(1.6*CM)} ${r(1.6*CM)} 0 0 0 ${r(Math.cos(a)*1.6*CM)} ${r(-Math.sin(a)*1.6*CM)}" class="iArc"/>`;
+    o+=`<text x="${r(Math.cos(a/2)*2.4*CM)}" y="${r(-Math.sin(a/2)*2.4*CM+0.15*CM)}" class="iDeg">${Math.round(instr.arm)}°</text>`;
+    o+=g(Math.cos(a)*R*1.12,-Math.sin(a)*R*1.12,'arm','<circle r="4" class="iDot"/>');
+  } else if(k==='zirkel'){ const R=instr.r, a=instr.rot*Math.PI/180;   /* Zirkel: nicht gedreht gezeichnet, rot = Richtung des Schenkels */
+    const hx=Math.cos(a)*R, hy=Math.sin(a)*R;
+    o+=`<g transform="rotate(${-instr.rot})"><circle r="${r(R)}" class="iCirc"/><path d="M0 0L${r(hx)} ${r(hy)}" class="iArm"/>`;
+    o+=`<text x="${r(hx/2-Math.sin(a)*0.5*CM)}" y="${r(hy/2+Math.cos(a)*0.5*CM)}" class="iDeg">r = ${fmtCm(R)}</text>`;
+    o+=`<g data-ih="move"><circle r="${r(18*u)}" class="iGrip"/><path d="M${r(-9*u)} 0H${r(9*u)}M0 ${r(-9*u)}V${r(9*u)}" class="iIco" stroke-width="${r(2*u)}"/></g>`;
+    o+=`<g data-ih="rad" transform="translate(${r(hx)} ${r(hy)})"><circle r="${r(16*u)}" class="iGrip"/><circle r="${r(4*u)}" class="iDot"/></g>`;
+    o+=`<g data-ih="close" transform="translate(${r(-30*u)} ${r(-30*u)})"><circle r="${r(13*u)}" class="iGrip"/><g transform="scale(${r(u*0.8)})">${X}</g></g></g>`;
+  }
+  if(G.rot) o+=g(G.rot[0],G.rot[1],'rot',ROT)+g(G.cls[0],G.cls[1],'close',X);
+  instrG.setAttribute('transform',`translate(${r(instr.x)} ${r(instr.y)}) rotate(${instr.rot})`);
+  instrG.innerHTML=o;
+}
+/* Strich an einer Kante: liefert eine Funktion, die jeden Punkt auf die Kante bzw. den Kreis legt */
+function instrGuide(w){
+  if(!instr) return null; const T=24/view.k;
+  if(instr.k==='zirkel'){ const d=Math.hypot(w.x-instr.x,w.y-instr.y); if(Math.abs(d-instr.r)>T) return null;
+    return p=>{ const dx=p.x-instr.x, dy=p.y-instr.y, l=Math.hypot(dx,dy)||1; return {x:instr.x+dx/l*instr.r,y:instr.y+dy/l*instr.r}; }; }
+  const p=iLoc(w); let best=null,bd=T;
+  for(const [x1,y1,x2,y2] of instrGeo(instr.k).edges){ const dx=x2-x1, dy=y2-y1, L2=dx*dx+dy*dy, t=clamp(((p.x-x1)*dx+(p.y-y1)*dy)/L2,0,1), d=Math.hypot(p.x-x1-t*dx,p.y-y1-t*dy);
+    if(d<bd){ bd=d; best=[x1,y1,x2,y2]; } }
+  if(!best) return null; const [x1,y1,x2,y2]=best, dx=x2-x1, dy=y2-y1, L2=dx*dx+dy*dy;
+  return q=>{ const l=iLoc(q), t=clamp(((l.x-x1)*dx+(l.y-y1)*dy)/L2,0,1); return iWld(x1+t*dx,y1+t*dy); };
+}
+/* Zeiger auf dem Messwerkzeug: verschieben, drehen, Schenkel oder Radius ändern, schließen */
+function instrDown(e,w,base){
+  const el=e.target.closest&&e.target.closest('#instr [data-ih]'); if(!el||!instr) return false;
+  const act=el.dataset.ih;
+  if(act==='move'&&DRAW[tool]&&!(e.pointerType==='touch'&&!uiCfg.finger)&&instr.k!=='zirkel'&&instrGuide(w)) return false;   /* an der Kante: zeichnen */
+  if(act==='close'){ instrShow(null); action={...base,type:'none'}; return true; }
+  const P=instrGeo(instr.k).piv, pv=instr.k==='zirkel'?{x:instr.x,y:instr.y}:iWld(P[0],P[1]);
+  action={...base,type:'instr',act,o:{x:instr.x,y:instr.y,rot:instr.rot},pv,a0:Math.atan2(w.y-pv.y,w.x-pv.x)};
+  return true;
+}
+function instrMove(a,w){
+  if(a.act==='move'){ instr.x=a.o.x+w.x-a.w0.x; instr.y=a.o.y+w.y-a.w0.y; }
+  else if(a.act==='rot'){ let d=a.o.rot+(Math.atan2(w.y-a.pv.y,w.x-a.pv.x)-a.a0)*180/Math.PI; const s=Math.round(d/15)*15; if(Math.abs(d-s)<3) d=s;   /* rastet alle 15° ein */
+    d=Math.round(d*2)/2; const c0=iLoc(a.pv); instr.rot=d; const n=iWld(c0.x,c0.y); instr.x+=a.pv.x-n.x; instr.y+=a.pv.y-n.y; }
+  else if(a.act==='arm'){ const l=iLoc(w); instr.arm=clamp(Math.round(Math.atan2(-l.y,l.x)*180/Math.PI),0,180); }
+  else if(a.act==='rad'){ const dx=w.x-instr.x, dy=w.y-instr.y; instr.r=Math.max(CM/2,Math.round(Math.hypot(dx,dy)/(CM/10))*(CM/10)); instr.rot=Math.atan2(dy,dx)*180/Math.PI; }
+  instrRender();
 }
 /* ---------- Palette ---------- */
 function iconFor(kind,W,H){
@@ -4134,6 +4261,7 @@ document.addEventListener('keydown',e=>{
   if(sel.size===1&&e.key.length===1&&e.key!==' '&&!e.altKey&&!liveRO()&&!(t&&t.tagName==='BUTTON')){ const it=byId([...sel][0]);
     if(it&&it.type==='shape'&&it.kind!=='frame'&&!it.lock){ e.preventDefault(); startEdit(it.id); if(it.kind==='paper'){ editor.setRangeText(e.key,editor.selectionStart,editor.selectionEnd,'end'); } else { editor.value=e.key; editor.setSelectionRange(1,1); } placeEditor(); if(it.pf||it.list) render(); return; } }
   const map={v:'select',f:'shape',s:'stifte',p:'pinsel',m:'marker',t:'text',e:'erase',h:'pan'};   /* S = Stifte, P = Pinsel; nochmal drücken: nächster Stift bzw. Pinsel */
+  if(k==='l'){ instrShow(instr?null:(instrLast||'lineal')); toast(instr?INSTR[instr.k]:'Messwerkzeug ausgeblendet'); return; }
   if(map[k]){ const G=GROUPS_DRAW[map[k]]; if(G&&toolGrp(tool)===map[k]) setTool(G[(G.indexOf(tool)+1)%G.length]); else setTool(map[k]); if(G) toast(DRAW[tool]); }
 });
 document.addEventListener('keyup',e=>{ if(e.key===' ') spaceDown=false; });

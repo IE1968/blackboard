@@ -116,6 +116,7 @@ function applyView(){
   let g=20*view.k; while(g<12) g*=5;
   gridP.setAttribute('width',g); gridP.setAttribute('height',g);
   gridP.setAttribute('x',r(view.x%g-1.5)); gridP.setAttribute('y',r(view.y%g-1.5)); patShape();
+  try{ if(instr) instrRender(); }catch(e){}   /* Griffe der Messwerkzeuge bleiben gleich groß */
   $('zoomLabel').textContent=Math.round(view.k*100)+' %';
   renderOverlay(); if(editing) placeEditor(); placeProps();
   if(viewNeedsRender()&&!viewRaf) viewRaf=requestAnimationFrame(()=>{ viewRaf=0; if(viewNeedsRender()) render(); });

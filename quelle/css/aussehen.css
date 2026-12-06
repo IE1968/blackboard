@@ -893,3 +893,22 @@ body.eng3:not(.nolabels) #boardName{width:96px;min-width:70px}
 #drawPop svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #tools [data-tool="stifte"] svg{color:var(--ink)}
 #tools [data-tool="pinsel"] svg{color:var(--c-coral)}
+
+/* Messwerkzeuge */
+#instr{--iInk:#1c2a2e}
+.dark #instr{--iInk:#eef3f3}
+#instr .iBody{fill:rgba(255,255,255,.62);stroke:var(--iInk);stroke-width:1;stroke-opacity:.55;cursor:grab}
+#stage.dark #instr .iBody{fill:rgba(40,42,48,.62)}
+#instr .iTick{stroke:var(--iInk);stroke-width:.8;fill:none;pointer-events:none}
+#instr text{fill:var(--iInk);font:600 11px 'Plus Jakarta Sans',system-ui,sans-serif;text-anchor:middle;pointer-events:none;user-select:none}
+#instr .iSm{font-size:8.5px;font-weight:500}
+#instr .iDeg{font-size:13px;font-weight:700;fill:var(--accent)}
+#instr .iGrip{fill:var(--accent);fill-opacity:.92;stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;cursor:pointer}
+#instr .iIco{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#instr .iDot{fill:#fff}
+#instr .iArm{stroke:var(--accent);stroke-width:1.6;vector-effect:non-scaling-stroke;pointer-events:none}
+#instr .iArc{fill:none;stroke:var(--accent);stroke-width:1.2;vector-effect:non-scaling-stroke;pointer-events:none}
+#instr .iCirc{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:6 5;vector-effect:non-scaling-stroke;pointer-events:none}
+#instr [data-ih="move"]{cursor:grab}
+#drawPop .dpAus{font-size:14px;opacity:.85;justify-content:center;border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:2px}
+#drawPop .dpTipp{font-size:12px;line-height:1.35;opacity:.7;padding:6px 10px 4px;max-width:230px}

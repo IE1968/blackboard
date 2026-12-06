@@ -56,6 +56,7 @@ svg.addEventListener('pointerdown',e=>{
   try{ svg.setPointerCapture(e.pointerId); }catch(_){}
   const w=toWorld(e.clientX,e.clientY);
   const base={pid:e.pointerId,sx:e.clientX,sy:e.clientY,w0:w,moved:false};
+  if(e.button!==1&&!spaceDown&&instrDown(e,w,base)) return;   /* Lineal, Geodreieck, Winkelmesser, Zirkel */
   if(e.button===1||spaceDown||tool==='pan'){ action={...base,type:'pan',vx:view.x,vy:view.y}; return; }
   const hEl=e.target.closest('[data-h]'), iEl=e.target.closest('#items [data-id]'); let item=iEl?byId(iEl.dataset.id):null;
   if(tool==='shape'&&item&&item.type!=='shape') item=null;   /* Werkzeug Form: nur Formen */
@@ -63,7 +64,8 @@ svg.addEventListener('pointerdown',e=>{
   if(DRAW[tool]&&e.pointerType==='pen'&&uiCfg.finger&&!uiCfg.fingerSet){ setUi({finger:false,fingerSet:true}); toast('Stift erkannt: Ab jetzt zeichnet nur der Stift, mit dem Finger verschiebst du die Tafel. Umstellen unter „Ansicht“.'); }
   if(DRAW[tool]){
     const pr=e.pointerType==='pen'&&tool!=='marker'&&uiCfg.press!=='off', f0=pr?pressW(e.pressure||0.25,e):0.45;
-    action={...base,type:'pen',tool,pr,pts:[[r(w.x),r(w.y)]],ws:[r2(f0)],f:f0,t:performance.now(),lx:e.clientX,ly:e.clientY};
+    const gd=instrGuide(w), w1=gd?gd(w):w;   /* nah an einer Kante des Lineals usw.: Strich folgt der Kante */
+    action={...base,type:'pen',tool,pr,guide:gd,pts:[[r(w1.x),r(w1.y)]],ws:[r2(f0)],f:f0,t:performance.now(),lx:e.clientX,ly:e.clientY};
     liveEl=document.createElementNS('http://www.w3.org/2000/svg','g'); liveEl.setAttribute('pointer-events','none');
     liveEl.innerHTML=strokeSVG(Object.assign({pts:action.pts,ws:action.ws},penStyles[tool],{tool:tool==='smart'?'pen':tool}));
     itemsG.appendChild(liveEl); return;
@@ -111,7 +113,7 @@ svg.addEventListener('pointermove',e=>{
     /* Stift: alle Zwischenwerte nutzen (das iPad misst den Pencil viel öfter, als der Bildschirm Ereignisse meldet) */
     const evs=a.pr&&e.getCoalescedEvents?(e.getCoalescedEvents()||[]):[]; let added=false;
     for(const ev of (evs.length?evs:[e])){
-      const p=toWorld(ev.clientX,ev.clientY), l=a.pts[a.pts.length-1];
+      let p=toWorld(ev.clientX,ev.clientY); const l=a.pts[a.pts.length-1]; if(a.guide) p=a.guide(p);
       if(Math.hypot(p.x-l[0],p.y-l[1])*view.k<(a.pr?1.4:2)) continue;
       if(a.pr){ const target=pressW(ev.pressure>0?ev.pressure:a.lp||0.25,ev); a.lp=ev.pressure>0?ev.pressure:a.lp; a.f=a.f*0.62+target*0.38; a.ws.push(r2(a.f)); }
       else if(VARW.has(a.tool)){ const now=performance.now(), v=Math.hypot(ev.clientX-a.lx,ev.clientY-a.ly)/Math.max(1,now-a.t);
@@ -121,6 +123,7 @@ svg.addEventListener('pointermove',e=>{
     if(added){ liveEl.innerHTML=strokeSVG(Object.assign({pts:a.pts,ws:(a.pr||VARW.has(a.tool))?a.ws:null},penStyles[a.tool],{tool:a.tool==='smart'?'pen':a.tool})); liveDraft(a); }
     return; }
   if(a.type==='erase'){ eraseAt(e); return; }
+  if(a.type==='instr'){ a.moved=true; instrMove(a,w); return; }
   if(!a.moved&&Math.hypot(e.clientX-a.sx,e.clientY-a.sy)<4) return;
   a.moved=true;
   const smart=uiCfg.snap&&!e.altKey, sn=smart?snap:(v=>v), TOL=6/view.k; a.guides=null;
