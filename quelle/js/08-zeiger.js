@@ -50,7 +50,9 @@ svg.addEventListener('pointerdown',e=>{
   if(e.pointerType==='touch'&&!coarse){ coarse=true; renderOverlay(); } else if(e.pointerType==='mouse'&&coarse){ coarse=false; }
   if(e.pointerType==='touch'){
     touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    if(touches.size===2){ cancelAction(); const t=touchPair(); pinch={d:t.d,mx:t.mx,my:t.my,v:{...view}}; return; }
+    if(touches.size===2){ const onI=instr&&((action&&action.type==='instr'&&action.act==='move')||(e.target.closest&&e.target.closest('#instr [data-ih="move"]')));
+      if(onI){ action=null; instrPinchStart(); return; }   /* zwei Finger auf dem Lineal usw.: drehen und verschieben */
+      cancelAction(); const t=touchPair(); pinch={d:t.d,mx:t.mx,my:t.my,v:{...view}}; return; }
     if(touches.size>2) return;
   }
   try{ svg.setPointerCapture(e.pointerId); }catch(_){}
@@ -104,6 +106,7 @@ svg.addEventListener('pointerdown',e=>{
 });
 svg.addEventListener('pointermove',e=>{
   if(touches.has(e.pointerId)) touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&pinch.instr){ if(touches.size>=2) instrPinchMove(); return; }
   if(pinch){ if(touches.size<2) return; const t=touchPair(),k=clamp(pinch.v.k*t.d/pinch.d,0.15,4);
     const wx=(pinch.mx-pinch.v.x)/pinch.v.k,wy=(pinch.my-pinch.v.y)/pinch.v.k;
     view.k=k; view.x=t.mx-wx*k; view.y=t.my-wy*k; applyView(); return; }

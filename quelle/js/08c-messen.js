@@ -94,3 +94,8 @@ function instrMove(a,w){
   else if(a.act==='rad'){ const dx=w.x-instr.x, dy=w.y-instr.y; instr.r=Math.max(CM/2,Math.round(Math.hypot(dx,dy)/(CM/10))*(CM/10)); instr.rot=Math.atan2(dy,dx)*180/Math.PI; }
   instrRender();
 }
+/* Zwei Finger auf dem Messwerkzeug: drehen (rastet alle 15° ein) und verschieben, ohne die Tafel zu zoomen */
+function instrTouch(){ const [p,q]=[...touches.values()], a=toWorld(p.x,p.y), b=toWorld(q.x,q.y); return {ang:Math.atan2(b.y-a.y,b.x-a.x),m:{x:(a.x+b.x)/2,y:(a.y+b.y)/2}}; }
+function instrPinchStart(){ const t=instrTouch(); pinch={instr:true,a0:t.ang,L:iLoc(t.m),rot0:instr.rot}; }
+function instrPinchMove(){ const t=instrTouch(); let d=pinch.rot0+(t.ang-pinch.a0)*180/Math.PI; const s=Math.round(d/15)*15; if(Math.abs(d-s)<3) d=s;
+  instr.rot=Math.round(d*2)/2; const n=iWld(pinch.L.x,pinch.L.y); instr.x+=t.m.x-n.x; instr.y+=t.m.y-n.y; instrRender(); }
