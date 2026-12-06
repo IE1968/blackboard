@@ -1,9 +1,16 @@
 /* ---------- Zeiger auf der Tafel ---------- */
 /* Magnetisches Andocken: sucht die Form in der Nähe des Pfeilendes und den passenden Andockpunkt */
+function dockInside(s,w,R){   /* Ende innerhalb der Form: nur am Rand, an einem Andockpunkt oder bei kleinen Formen andocken */
+  if(Math.min(s.w,s.h)*view.k<=90) return true;
+  if(Math.min(w.x-s.x,s.x+s.w-w.x,w.y-s.y,s.y+s.h-w.y)<=R*1.5) return true;
+  for(const k in SIDES){ const p=sidePt(s,k); if(Math.hypot(p.x-w.x,p.y-w.y)<=20/view.k) return true; }
+  return false;
+}
 function dockAt(w,exclude){
   const R=14/view.k; let best=null,bd=Infinity;
   for(let i=doc.items.length-1;i>=0;i--){ const s=doc.items[i]; if(s.type!=='shape'||noDock(s.kind)||s.id===exclude) continue;
     const dx=Math.max(s.x-w.x,0,w.x-s.x-s.w), dy=Math.max(s.y-w.y,0,w.y-s.y-s.h), d=Math.hypot(dx,dy);
+    if(!d&&!dockInside(s,w,R)) continue;   /* tief in einer großen Form: nicht andocken, z. B. eine Linie, die auf einer Form liegt */
     if(d<=R&&d<bd){ best=s; bd=d; if(!d) break; } }
   if(!best) return null;
   let side=null,sd=Infinity; for(const k in SIDES){ const p=sidePt(best,k), d=Math.hypot(p.x-w.x,p.y-w.y); if(d<sd){ sd=d; side=k; } }
@@ -180,7 +187,7 @@ svg.addEventListener('pointermove',e=>{
       break; }
     case 'connEnd': {
       const c=byId(a.id); if(!c) break;
-      const dk=dockAt(w,a.end==='a'?c.to:c.from); a.dock=dk; hoverId=dk?dk.s.id:null;
+      const dk=e.altKey?null:dockAt(w,a.end==='a'?c.to:c.from); a.dock=dk;   /* Alt: frei lassen, nicht andocken */ hoverId=dk?dk.s.id:null;
       if(dk){   /* in der Nähe einer Form: Ende springt an die Form bzw. an den nächsten Andockpunkt */
         if(a.end==='a'){ c.from=dk.s.id; if(dk.side) c.fa=dk.side; else delete c.fa; } else { c.to=dk.s.id; if(dk.side) c.ta=dk.side; else delete c.ta; }
         break; }
