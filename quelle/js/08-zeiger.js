@@ -20,7 +20,7 @@ function movers(){
   const ids=new Set(sel);
   if([...sel].some(id=>(byId(id)||{}).kind==='frame')) assignFrames();
   for(const id of sel){ const p=byId(id); if(!p||p.type!=='shape'||!isBox(p.kind)) continue;
-    if(p.kind==='paper'){ paperContent(p).forEach(i=>ids.add(i)); continue; }
+    if(CARRY.has(p.kind)){ paperContent(p).forEach(i=>ids.add(i)); continue; }
     for(const o of doc.items){ if(o.id===p.id||o.type==='conn'||o.lock||o.kind==='frame') continue;
       const b=bbox(o),cx=b.x+b.w/2,cy=b.y+b.h/2;
       if(p.kind==='frame'?o.fr===p.id:(cx>p.x&&cx<p.x+p.w&&cy>p.y&&cy<p.y+p.h)) ids.add(o.id); } }
@@ -45,6 +45,7 @@ function touchPair(){ const rc=svg.getBoundingClientRect(),[p,q]=[...touches.val
   return {d:Math.hypot(p.x-q.x,p.y-q.y)||1,mx:(p.x+q.x)/2-rc.left,my:(p.y+q.y)/2-rc.top}; }
 
 svg.addEventListener('pointerdown',e=>{
+  { const ae=document.activeElement; if(ae&&ae!==editor&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)) ae.blur(); }   /* z. B. Formsuche: Tasten wie Entf wirken danach wieder auf die Tafel */
   if(e.pointerType==='mouse'&&e.button===2) return;
   e.preventDefault(); finishEdit(); closeMenu();
   if(e.pointerType==='touch'&&!coarse){ coarse=true; renderOverlay(); } else if(e.pointerType==='mouse'&&coarse){ coarse=false; }

@@ -108,6 +108,34 @@ function shapeBody(s){
       mctx.font='600 15px '+FONT; const lw=Math.round(mctx.measureText(lab).width+24), gw=coarse?40:26;   /* unsichtbarer breiter Rand zum Anfassen */
       return `<rect width="${w}" height="${h}" fill="none" stroke="#000" stroke-opacity="0" stroke-width="${gw}" pointer-events="stroke"/><rect width="${w}" height="${h}" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="12 6" pointer-events="none"/><rect y="-34" width="${lw}" height="32" rx="6" fill="${c}"/><text x="12" y="-12.5" font-family="${FONT}" font-size="15" font-weight="600" fill="${darkBoard?'#031a3a':'#ffffff'}" pointer-events="none">${esc(lab)}</text>`; }
     case 'image': return s.src?`<image href="${s.src}" width="${w}" height="${h}" preserveAspectRatio="none"/>`+(sw>0?`<rect width="${w}" height="${h}" fill="none" stroke="${s.stroke}" stroke-width="${sw}"/>`:''):`<rect width="${w}" height="${h}" fill="rgba(128,128,128,.15)" stroke="#888" stroke-dasharray="6 4"/>`;
+    /* ---------- Webdesign ---------- */
+    case 'wfphone': case 'wftablet': case 'wfnotebook': case 'wfbrowser': { const S=devScreen(s.kind,w,h), th=Math.max(1,sw*0.7), T=`fill="none" stroke="${s.stroke}" stroke-width="${th}"`;
+      if(s.kind==='wfbrowser'){ const bh=S.y, q=bh/38; return `<rect width="${w}" height="${h}" rx="${8*q}" ${f}/><path d="M0 ${bh}H${w}" ${T}/>${[16,32,48].map(x=>`<circle cx="${x*q}" cy="${19*q}" r="${5*q}" ${T}/>`).join('')}<rect x="${68*q}" y="${10*q}" width="${Math.max(4,w-88*q)}" height="${18*q}" rx="${9*q}" ${T}/>`; }
+      if(s.kind==='wfnotebook'){ const lx=w*0.03, lw=w*0.94, lh=h*0.89;
+        return `<rect x="${lx}" width="${lw}" height="${lh}" rx="${m*0.03}" ${f}/><rect x="${S.x}" y="${S.y}" width="${S.w}" height="${S.h}" ${T}/><path d="M0 ${lh+h*0.02}H${w}V${h-m*0.02}Q${w} ${h} ${w-m*0.03} ${h}H${m*0.03}Q0 ${h} 0 ${h-m*0.02}Z" ${f}/><path d="M${w*0.42} ${lh+h*0.02}V${lh+h*0.045}H${w*0.58}V${lh+h*0.02}" ${T}/>`; }
+      const rr=s.kind==='wfphone'?m*0.14:m*0.07;
+      return `<rect width="${w}" height="${h}" rx="${rr}" ${f}/><rect x="${S.x}" y="${S.y}" width="${S.w}" height="${S.h}" rx="${s.kind==='wfphone'?m*0.04:4}" ${T}/>`+(s.kind==='wfphone'?`<rect x="${w*0.38}" y="${h*0.025}" width="${w*0.24}" height="${h*0.022}" rx="${h*0.011}" fill="${s.stroke}" opacity=".5"/><path d="M${w*0.36} ${h*0.97}H${w*0.64}" ${T} stroke-linecap="round"/>`:`<circle cx="${cx}" cy="${h*0.022}" r="${Math.max(2,m*0.012)}" fill="${s.stroke}" opacity=".5"/>`); }
+    case 'wfnav': { const B=`fill="${s.stroke}" opacity=".35"`, o=`<rect width="${w}" height="${h}" ${f}/><rect x="${m*0.25}" y="${h/2-h*0.22}" width="${Math.min(70,w*0.18)}" height="${h*0.44}" rx="3" ${B}/>`;
+      if(w<320) return o+[0.36,0.5,0.64].map(q=>`<path d="M${w-m*0.25-h*0.5} ${h*q}h${h*0.5}" stroke="${s.stroke}" stroke-width="${Math.max(1.5,h*0.05)}" stroke-linecap="round"/>`).join('');   /* schmal: Menü-Symbol */
+      let x=w-m*0.25, t=''; for(let i=0;i<4;i++){ const bw=Math.min(58,w*0.08); x-=bw; t+=`<rect x="${r(x)}" y="${h/2-4}" width="${r(bw)}" height="8" rx="4" ${B}/>`; x-=Math.min(22,w*0.03); } return o+t; }
+    case 'wfheader': case 'wfsection': case 'wfsidebar': case 'wffooter': return `<rect width="${w}" height="${h}" ${f}/>`;
+    case 'wfhero': case 'wfimage': return `<rect width="${w}" height="${h}" ${f}/><path d="M0 0L${w} ${h}M${w} 0L0 ${h}" fill="none" stroke="${s.stroke}" stroke-width="1" opacity=".35"/>`;
+    case 'wfburger': return `<rect width="${w}" height="${h}" rx="${m*0.15}" ${f}/>`+[0.32,0.5,0.68].map(q=>`<path d="M${w*0.25} ${h*q}H${w*0.75}" stroke="${s.stroke}" stroke-width="${Math.max(1.5,m*0.07)}" stroke-linecap="round"/>`).join('');
+    case 'wfbutton': return `<rect width="${w}" height="${h}" rx="${Math.min(10,h/2)}" ${f}/>`;
+    case 'wfinput': return `<rect width="${w}" height="${h}" rx="4" ${f}/>`;
+    case 'wfsearch': { const q=h*0.17; return `<rect width="${w}" height="${h}" rx="${h/2}" ${f}/><circle cx="${h*0.48}" cy="${h*0.46}" r="${q}" fill="none" stroke="${s.stroke}" stroke-width="1.6"/><path d="M${h*0.48+q*0.7} ${h*0.46+q*0.7}l${q*0.8} ${q*0.8}" stroke="${s.stroke}" stroke-width="1.6" stroke-linecap="round"/>`; }
+    case 'wfselect': return `<rect width="${w}" height="${h}" rx="4" ${f}/><path d="M${w-h*0.62} ${h*0.42}l${h*0.14} ${h*0.15} ${h*0.14}-${h*0.15}" fill="none" stroke="${s.stroke}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    case 'wfcheck': { const b=Math.min(18,h*0.6); return `<rect width="${w}" height="${h}" fill="transparent"/><rect x="1" y="${cy-b/2}" width="${b}" height="${b}" rx="3" fill="#fff" stroke="${s.stroke}" stroke-width="1.6"/><path d="M${1+b*0.22} ${cy}l${b*0.22} ${b*0.22} ${b*0.38}-${b*0.42}" fill="none" stroke="${s.stroke}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`; }
+    case 'wfradio': { const b=Math.min(9,h*0.3); return `<rect width="${w}" height="${h}" fill="transparent"/><circle cx="${b+1}" cy="${cy}" r="${b}" fill="#fff" stroke="${s.stroke}" stroke-width="1.6"/><circle cx="${b+1}" cy="${cy}" r="${b*0.45}" fill="${s.stroke}"/>`; }
+    case 'wftoggle': { const th=Math.min(20,h*0.62); return `<rect width="${w}" height="${h}" fill="transparent"/><rect x="1" y="${cy-th/2}" width="${th*1.8}" height="${th}" rx="${th/2}" fill="${s.stroke}" opacity=".45"/><circle cx="${1+th*1.8-th/2}" cy="${cy}" r="${th*0.38}" fill="#fff"/>`; }
+    case 'wftabs': { const tw=w/3, B=`fill="${s.stroke}" opacity=".35"`; let o=`<path d="M0 ${h}H${w}" stroke="${s.stroke}" stroke-width="${sw}"/>`;
+      for(let i=0;i<3;i++) o+=`<path d="M${i*tw+2} ${h}V6Q${i*tw+2} 2 ${i*tw+6} 2H${(i+1)*tw-6}Q${(i+1)*tw-2} 2 ${(i+1)*tw-2} 6V${h}" fill="${i?s.fill:'#ffffff'}" stroke="${s.stroke}" stroke-width="${sw}"/><rect x="${i*tw+tw*0.25}" y="${h/2-3}" width="${tw*0.5}" height="7" rx="3.5" ${B}/>`;
+      return o; }
+    case 'wfcard': { const ih=h*0.5, B=`fill="${s.stroke}" opacity=".35"`; return `<rect width="${w}" height="${h}" rx="8" ${f}/><path d="M0.5 ${ih}H${w-0.5}M8 8L${w-8} ${ih-8}M${w-8} 8L8 ${ih-8}" fill="none" stroke="${s.stroke}" stroke-width="1" opacity=".45"/><rect x="${w*0.08}" y="${ih+h*0.08}" width="${w*0.6}" height="${Math.max(6,h*0.05)}" rx="3" fill="${s.stroke}" opacity=".6"/>`+[0.27,0.37].map((q,i)=>`<rect x="${w*0.08}" y="${ih+h*q-h*0.1}" width="${w*(i?0.62:0.84)}" height="${Math.max(4,h*0.03)}" rx="2" ${B}/>`).join('')+`<rect x="${w*0.08}" y="${h*0.86}" width="${w*0.38}" height="${h*0.08}" rx="${h*0.03}" fill="${s.stroke}" opacity=".25"/>`; }
+    case 'wftext': { const lh=14, n=Math.max(1,Math.floor((h+4)/lh)), W=[1,0.93,0.97,0.88,0.95]; let o=`<rect width="${w}" height="${h}" fill="transparent"/>`;
+      for(let i=0;i<n;i++){ const q=i===n-1&&n>1?0.62:W[i%W.length]; o+=`<rect x="0" y="${i*lh+3}" width="${r(w*q)}" height="7" rx="3.5" fill="${s.stroke}" opacity=".35"/>`; } return o; }
+    case 'wfavatar': return `<circle cx="${cx}" cy="${cy}" r="${m/2}" ${f}/><circle cx="${cx}" cy="${cy-m*0.1}" r="${m*0.17}" fill="${s.stroke}" opacity=".45"/><path d="M${cx-m*0.3} ${cy+m*0.33}Q${cx} ${cy+m*0.02} ${cx+m*0.3} ${cy+m*0.33}" fill="none" stroke="${s.stroke}" stroke-width="${m*0.09}" stroke-linecap="round" opacity=".45"/>`;
+    case 'wficon': return `<rect width="${w}" height="${h}" rx="${m*0.22}" ${f}/><circle cx="${cx}" cy="${cy}" r="${m*0.18}" fill="none" stroke="${s.stroke}" stroke-width="1.5" opacity=".7"/>`;
     case 'card': return `<rect width="${w}" height="${h}" rx="${Math.min(6,m*0.2)}" ${F(Math.min(sw,1.5))}/>`;
     case 'table': { let d='',x=0,y=0;
       for(let i=0;i<s.colW.length-1;i++){ x+=s.colW[i]; d+=`M${r(x)} 0V${h}`; }
@@ -132,6 +160,11 @@ function textBox(s){
   if(k==='io') return {mode:'center',maxW:s.w*0.7};
   if(k==='annot') return {mode:'left',maxW:s.w-22,pad:16};
   if(k==='text') return {mode:'left',maxW:s.w-15,pad:8};
+  if(k==='wfphone'||k==='wftablet'||k==='wfnotebook'||k==='wfbrowser') return {mode:'below',maxW:Math.max(s.w,130)};
+  if(k==='wfinput'||k==='wfselect') return {mode:'left',maxW:s.w-(k==='wfselect'?s.h:24),pad:12};
+  if(k==='wfsearch') return {mode:'left',maxW:s.w-s.h-12,pad:s.h*0.9};
+  if(k==='wfcheck'||k==='wfradio') return {mode:'left',maxW:s.w-30,pad:Math.min(18,s.h*0.6)+10};
+  if(k==='wftoggle') return {mode:'left',maxW:s.w-50,pad:Math.min(20,s.h*0.62)*1.8+10};
   if(k==='paper'){ const lm=s.pp==='lined'||!s.pp?Math.max(36,s.w*0.12):22; return {mode:'left',maxW:s.w-lm-18,pad:lm+6,top:paperTop(s)}; }
   if(k==='tri') return {mode:'center',maxW:s.w*0.5,dy:s.h*0.16,grow:1.4};
   if(k==='hex') return {mode:'center',maxW:s.w*0.7};

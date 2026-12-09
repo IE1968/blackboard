@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-HeS9eolz5iotacqvAGty5cw0+HrCG+xq0AF7/KFvdDw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co http://127.0.0.1:* ws://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-QQgegyLbDFLq+SI5PEiD7ys81jFKiV+J/mOSiXJxHZM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co http://127.0.0.1:* ws://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Skizix</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#18181A">
@@ -1298,7 +1298,32 @@ const KINDS={
   netap:{label:'WLAN',w:70,h:70},
   netphone:{label:'Smartphone',w:40,h:70},
   netcloud:{label:'Internet',as:'cloud',w:150,h:95,text:'Internet'},
-  netdb:{label:'Speicher',as:'db',w:80,h:80}
+  netdb:{label:'Speicher',as:'db',w:80,h:80},
+  /* Webdesign (schlicht, grau wie ein Wireframe): Geräte nehmen ihren Inhalt beim Verschieben mit */
+  wfphone:{label:'Smartphone-Rahmen',w:260,h:540,fill:'#ffffff',stroke:'#8a94a0',sw:1.5,ff:'sans'},
+  wftablet:{label:'Tablet-Rahmen',w:400,h:560,fill:'#ffffff',stroke:'#8a94a0',sw:1.5,ff:'sans'},
+  wfnotebook:{label:'Notebook-Rahmen',w:900,h:600,fill:'#ffffff',stroke:'#8a94a0',sw:1.5,ff:'sans'},
+  wfbrowser:{label:'Browser-Fenster',w:800,h:540,fill:'#ffffff',stroke:'#8a94a0',sw:1.5,ff:'sans'},
+  wfnav:{label:'Navigation',w:600,h:52,fill:'#f1f3f5',stroke:'#8a94a0',sw:1.5,ff:'sans'},
+  wfheader:{label:'Header',w:600,h:90,fill:'#f1f3f5',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Header',fs:16},
+  wfhero:{label:'Einstiegs-bereich',w:600,h:240,fill:'#f1f3f5',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Große Überschrift',fs:22},
+  wfsection:{label:'Section',w:600,h:180,fill:'#f8f9fa',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Section',fs:16},
+  wfsidebar:{label:'Sidebar',w:170,h:380,fill:'#f1f3f5',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Sidebar',fs:15},
+  wffooter:{label:'Footer',w:600,h:70,fill:'#dfe3e8',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Footer',fs:15},
+  wfburger:{label:'Menü-Symbol',w:44,h:44,fill:'#ffffff',stroke:'#8a94a0',sw:1.5,ff:'sans'},
+  wfbutton:{label:'Button',w:140,h:44,fill:'#dfe3e8',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Button',fs:15},
+  wfinput:{label:'Eingabe-feld',w:240,h:44,fill:'#ffffff',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Eingabe',fs:15},
+  wfsearch:{label:'Suchfeld',w:240,h:44,fill:'#ffffff',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Suchen',fs:15},
+  wfselect:{label:'Auswahl-liste',w:220,h:44,fill:'#ffffff',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Auswählen',fs:15},
+  wfcheck:{label:'Checkbox',w:170,h:32,fill:'none',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Option',fs:15},
+  wfradio:{label:'Options-feld',w:170,h:32,fill:'none',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Option',fs:15},
+  wftoggle:{label:'Um-schalter',w:170,h:32,fill:'none',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Ein',fs:15},
+  wftabs:{label:'Reiter',w:360,h:44,fill:'#f1f3f5',stroke:'#8a94a0',sw:1.5,ff:'sans'},
+  wfcard:{label:'Inhalts-karte',w:200,h:240,fill:'#ffffff',stroke:'#8a94a0',sw:1.5,ff:'sans'},
+  wfimage:{label:'Bild-Platzhalter',w:220,h:150,fill:'#f1f3f5',stroke:'#8a94a0',sw:1.5,ff:'sans'},
+  wftext:{label:'Text-Platzhalter',w:260,h:84,fill:'none',stroke:'#8a94a0',sw:1.5,ff:'sans'},
+  wfavatar:{label:'Avatar',w:56,h:56,fill:'#f1f3f5',stroke:'#8a94a0',sw:1.5,ff:'sans'},
+  wficon:{label:'Symbol',w:40,h:40,fill:'#f1f3f5',stroke:'#8a94a0',sw:1.5,ff:'sans'}
 };
 const GROUPS=[['Allgemein',['lineArrow','linePlain','rect','gSquare','gRound','ellipse','gCircle','tri','gDia','hex','trap','para','star','arrowr','arrowlr','bubble','cloud','cross','note','paper','bullets','checklist','image','table','card']],
   ['Vorlagen',['kanban','scrum','mindmap']],
@@ -1308,7 +1333,8 @@ const GROUPS=[['Allgemein',['lineArrow','linePlain','rect','gSquare','gRound','e
   ['BPMN',['evstart','evmid','evend','evmsg','evtimer','evmidmsg','evmidtimer','evendmsg','evterm','everr','round','taskuser','tasksvc','tasksend','taskrecv','subproc','callact','gwx','gwplus','gwo','gwev','flowseq','flowmsg','flowassoc','pool','lane','poollanes','data','datastore','annot','bgroup']],
   ['ER-Diagramm',['erent','erweak','errel','erattr','erkey','ertable']],
   ['UML',['umlclass','umliface','umlactor','umlcase','umlpkg','umlnote','umllife']],
-  ['Struktogramm',['nsstmt','nsif','nsloop','nsloopf','nscall']]];
+  ['Struktogramm',['nsstmt','nsif','nsloop','nsloopf','nscall']],
+  ['Webdesign',['wfphone','wftablet','wfnotebook','wfbrowser','wfnav','wfheader','wfhero','wfsection','wfsidebar','wffooter','wfburger','wfbutton','wfinput','wfsearch','wfselect','wfcheck','wfradio','wftoggle','wftabs','wfcard','wfimage','wftext','wfavatar','wficon']]];
 
 const $=id=>document.getElementById(id);
 const svg=$('board'), worldG=$('world'), itemsG=$('items'), overlayG=$('overlay'), gridP=$('grid');
@@ -1338,7 +1364,15 @@ const byId=id=>doc.items.find(i=>i.id===id);
 const DEV=(()=>{ let d=null; try{ d=localStorage.getItem('skizix-dev'); }catch(e){} if(!d||!/^[a-z0-9]{4}$/.test(d)){ d=Math.random().toString(36).slice(2,6).padEnd(4,'0'); try{ localStorage.setItem('skizix-dev',d); }catch(e){} } return d; })();
 const nid=()=>'i'+(++doc.n)+'_'+DEV;   /* Gerätekennung im Namen: zwei Geräte am selben Live-Board vergeben nie dieselbe ID */
 const isSq=k=>k.startsWith('ev')||k.startsWith('gw');
-const isBox=k=>k==='pool'||k==='table'||k==='nsloop'||k==='nsloopf'||k==='frame'||k==='paper';
+const CARRY=new Set(['paper','wfphone','wftablet','wfnotebook','wfbrowser']);   /* nehmen beim Verschieben, Kopieren und Löschen mit, was darauf liegt */
+const isBox=k=>k==='pool'||k==='table'||k==='nsloop'||k==='nsloopf'||k==='frame'||CARRY.has(k);
+/* Bildschirmfläche der Geräte-Rahmen (für Vorlagen und zum Zeichnen) */
+function devScreen(k,w,h){
+  if(k==='wfphone') return {x:w*0.045,y:h*0.07,w:w*0.91,h:h*0.87};
+  if(k==='wftablet') return {x:w*0.05,y:h*0.045,w:w*0.9,h:h*0.91};
+  if(k==='wfnotebook') return {x:w*0.065,y:h*0.035,w:w*0.87,h:h*0.82};
+  if(k==='wfbrowser'){ const bh=Math.min(38,h*0.14); return {x:0,y:bh,w:w,h:h-bh}; }
+  return {x:0,y:0,w,h}; }
 const noDock=k=>k==='pool'||k==='table'||k==='frame'||k==='bgroup'||k==='check';
 function isDark(c){ if(!/^#[0-9a-f]{6}$/i.test(c))return false; const n=parseInt(c.slice(1),16); return (0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))/255<0.45; }
 function measure(t){ mctx.font=(ITAL?'italic ':'')+(BOLD?'600 ':'')+FS+'px '+FAM; return mctx.measureText(t).width; }
@@ -1471,6 +1505,34 @@ function shapeBody(s){
       mctx.font='600 15px '+FONT; const lw=Math.round(mctx.measureText(lab).width+24), gw=coarse?40:26;   /* unsichtbarer breiter Rand zum Anfassen */
       return `<rect width="${w}" height="${h}" fill="none" stroke="#000" stroke-opacity="0" stroke-width="${gw}" pointer-events="stroke"/><rect width="${w}" height="${h}" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="12 6" pointer-events="none"/><rect y="-34" width="${lw}" height="32" rx="6" fill="${c}"/><text x="12" y="-12.5" font-family="${FONT}" font-size="15" font-weight="600" fill="${darkBoard?'#031a3a':'#ffffff'}" pointer-events="none">${esc(lab)}</text>`; }
     case 'image': return s.src?`<image href="${s.src}" width="${w}" height="${h}" preserveAspectRatio="none"/>`+(sw>0?`<rect width="${w}" height="${h}" fill="none" stroke="${s.stroke}" stroke-width="${sw}"/>`:''):`<rect width="${w}" height="${h}" fill="rgba(128,128,128,.15)" stroke="#888" stroke-dasharray="6 4"/>`;
+    /* ---------- Webdesign ---------- */
+    case 'wfphone': case 'wftablet': case 'wfnotebook': case 'wfbrowser': { const S=devScreen(s.kind,w,h), th=Math.max(1,sw*0.7), T=`fill="none" stroke="${s.stroke}" stroke-width="${th}"`;
+      if(s.kind==='wfbrowser'){ const bh=S.y, q=bh/38; return `<rect width="${w}" height="${h}" rx="${8*q}" ${f}/><path d="M0 ${bh}H${w}" ${T}/>${[16,32,48].map(x=>`<circle cx="${x*q}" cy="${19*q}" r="${5*q}" ${T}/>`).join('')}<rect x="${68*q}" y="${10*q}" width="${Math.max(4,w-88*q)}" height="${18*q}" rx="${9*q}" ${T}/>`; }
+      if(s.kind==='wfnotebook'){ const lx=w*0.03, lw=w*0.94, lh=h*0.89;
+        return `<rect x="${lx}" width="${lw}" height="${lh}" rx="${m*0.03}" ${f}/><rect x="${S.x}" y="${S.y}" width="${S.w}" height="${S.h}" ${T}/><path d="M0 ${lh+h*0.02}H${w}V${h-m*0.02}Q${w} ${h} ${w-m*0.03} ${h}H${m*0.03}Q0 ${h} 0 ${h-m*0.02}Z" ${f}/><path d="M${w*0.42} ${lh+h*0.02}V${lh+h*0.045}H${w*0.58}V${lh+h*0.02}" ${T}/>`; }
+      const rr=s.kind==='wfphone'?m*0.14:m*0.07;
+      return `<rect width="${w}" height="${h}" rx="${rr}" ${f}/><rect x="${S.x}" y="${S.y}" width="${S.w}" height="${S.h}" rx="${s.kind==='wfphone'?m*0.04:4}" ${T}/>`+(s.kind==='wfphone'?`<rect x="${w*0.38}" y="${h*0.025}" width="${w*0.24}" height="${h*0.022}" rx="${h*0.011}" fill="${s.stroke}" opacity=".5"/><path d="M${w*0.36} ${h*0.97}H${w*0.64}" ${T} stroke-linecap="round"/>`:`<circle cx="${cx}" cy="${h*0.022}" r="${Math.max(2,m*0.012)}" fill="${s.stroke}" opacity=".5"/>`); }
+    case 'wfnav': { const B=`fill="${s.stroke}" opacity=".35"`, o=`<rect width="${w}" height="${h}" ${f}/><rect x="${m*0.25}" y="${h/2-h*0.22}" width="${Math.min(70,w*0.18)}" height="${h*0.44}" rx="3" ${B}/>`;
+      if(w<320) return o+[0.36,0.5,0.64].map(q=>`<path d="M${w-m*0.25-h*0.5} ${h*q}h${h*0.5}" stroke="${s.stroke}" stroke-width="${Math.max(1.5,h*0.05)}" stroke-linecap="round"/>`).join('');   /* schmal: Menü-Symbol */
+      let x=w-m*0.25, t=''; for(let i=0;i<4;i++){ const bw=Math.min(58,w*0.08); x-=bw; t+=`<rect x="${r(x)}" y="${h/2-4}" width="${r(bw)}" height="8" rx="4" ${B}/>`; x-=Math.min(22,w*0.03); } return o+t; }
+    case 'wfheader': case 'wfsection': case 'wfsidebar': case 'wffooter': return `<rect width="${w}" height="${h}" ${f}/>`;
+    case 'wfhero': case 'wfimage': return `<rect width="${w}" height="${h}" ${f}/><path d="M0 0L${w} ${h}M${w} 0L0 ${h}" fill="none" stroke="${s.stroke}" stroke-width="1" opacity=".35"/>`;
+    case 'wfburger': return `<rect width="${w}" height="${h}" rx="${m*0.15}" ${f}/>`+[0.32,0.5,0.68].map(q=>`<path d="M${w*0.25} ${h*q}H${w*0.75}" stroke="${s.stroke}" stroke-width="${Math.max(1.5,m*0.07)}" stroke-linecap="round"/>`).join('');
+    case 'wfbutton': return `<rect width="${w}" height="${h}" rx="${Math.min(10,h/2)}" ${f}/>`;
+    case 'wfinput': return `<rect width="${w}" height="${h}" rx="4" ${f}/>`;
+    case 'wfsearch': { const q=h*0.17; return `<rect width="${w}" height="${h}" rx="${h/2}" ${f}/><circle cx="${h*0.48}" cy="${h*0.46}" r="${q}" fill="none" stroke="${s.stroke}" stroke-width="1.6"/><path d="M${h*0.48+q*0.7} ${h*0.46+q*0.7}l${q*0.8} ${q*0.8}" stroke="${s.stroke}" stroke-width="1.6" stroke-linecap="round"/>`; }
+    case 'wfselect': return `<rect width="${w}" height="${h}" rx="4" ${f}/><path d="M${w-h*0.62} ${h*0.42}l${h*0.14} ${h*0.15} ${h*0.14}-${h*0.15}" fill="none" stroke="${s.stroke}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    case 'wfcheck': { const b=Math.min(18,h*0.6); return `<rect width="${w}" height="${h}" fill="transparent"/><rect x="1" y="${cy-b/2}" width="${b}" height="${b}" rx="3" fill="#fff" stroke="${s.stroke}" stroke-width="1.6"/><path d="M${1+b*0.22} ${cy}l${b*0.22} ${b*0.22} ${b*0.38}-${b*0.42}" fill="none" stroke="${s.stroke}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`; }
+    case 'wfradio': { const b=Math.min(9,h*0.3); return `<rect width="${w}" height="${h}" fill="transparent"/><circle cx="${b+1}" cy="${cy}" r="${b}" fill="#fff" stroke="${s.stroke}" stroke-width="1.6"/><circle cx="${b+1}" cy="${cy}" r="${b*0.45}" fill="${s.stroke}"/>`; }
+    case 'wftoggle': { const th=Math.min(20,h*0.62); return `<rect width="${w}" height="${h}" fill="transparent"/><rect x="1" y="${cy-th/2}" width="${th*1.8}" height="${th}" rx="${th/2}" fill="${s.stroke}" opacity=".45"/><circle cx="${1+th*1.8-th/2}" cy="${cy}" r="${th*0.38}" fill="#fff"/>`; }
+    case 'wftabs': { const tw=w/3, B=`fill="${s.stroke}" opacity=".35"`; let o=`<path d="M0 ${h}H${w}" stroke="${s.stroke}" stroke-width="${sw}"/>`;
+      for(let i=0;i<3;i++) o+=`<path d="M${i*tw+2} ${h}V6Q${i*tw+2} 2 ${i*tw+6} 2H${(i+1)*tw-6}Q${(i+1)*tw-2} 2 ${(i+1)*tw-2} 6V${h}" fill="${i?s.fill:'#ffffff'}" stroke="${s.stroke}" stroke-width="${sw}"/><rect x="${i*tw+tw*0.25}" y="${h/2-3}" width="${tw*0.5}" height="7" rx="3.5" ${B}/>`;
+      return o; }
+    case 'wfcard': { const ih=h*0.5, B=`fill="${s.stroke}" opacity=".35"`; return `<rect width="${w}" height="${h}" rx="8" ${f}/><path d="M0.5 ${ih}H${w-0.5}M8 8L${w-8} ${ih-8}M${w-8} 8L8 ${ih-8}" fill="none" stroke="${s.stroke}" stroke-width="1" opacity=".45"/><rect x="${w*0.08}" y="${ih+h*0.08}" width="${w*0.6}" height="${Math.max(6,h*0.05)}" rx="3" fill="${s.stroke}" opacity=".6"/>`+[0.27,0.37].map((q,i)=>`<rect x="${w*0.08}" y="${ih+h*q-h*0.1}" width="${w*(i?0.62:0.84)}" height="${Math.max(4,h*0.03)}" rx="2" ${B}/>`).join('')+`<rect x="${w*0.08}" y="${h*0.86}" width="${w*0.38}" height="${h*0.08}" rx="${h*0.03}" fill="${s.stroke}" opacity=".25"/>`; }
+    case 'wftext': { const lh=14, n=Math.max(1,Math.floor((h+4)/lh)), W=[1,0.93,0.97,0.88,0.95]; let o=`<rect width="${w}" height="${h}" fill="transparent"/>`;
+      for(let i=0;i<n;i++){ const q=i===n-1&&n>1?0.62:W[i%W.length]; o+=`<rect x="0" y="${i*lh+3}" width="${r(w*q)}" height="7" rx="3.5" fill="${s.stroke}" opacity=".35"/>`; } return o; }
+    case 'wfavatar': return `<circle cx="${cx}" cy="${cy}" r="${m/2}" ${f}/><circle cx="${cx}" cy="${cy-m*0.1}" r="${m*0.17}" fill="${s.stroke}" opacity=".45"/><path d="M${cx-m*0.3} ${cy+m*0.33}Q${cx} ${cy+m*0.02} ${cx+m*0.3} ${cy+m*0.33}" fill="none" stroke="${s.stroke}" stroke-width="${m*0.09}" stroke-linecap="round" opacity=".45"/>`;
+    case 'wficon': return `<rect width="${w}" height="${h}" rx="${m*0.22}" ${f}/><circle cx="${cx}" cy="${cy}" r="${m*0.18}" fill="none" stroke="${s.stroke}" stroke-width="1.5" opacity=".7"/>`;
     case 'card': return `<rect width="${w}" height="${h}" rx="${Math.min(6,m*0.2)}" ${F(Math.min(sw,1.5))}/>`;
     case 'table': { let d='',x=0,y=0;
       for(let i=0;i<s.colW.length-1;i++){ x+=s.colW[i]; d+=`M${r(x)} 0V${h}`; }
@@ -1495,6 +1557,11 @@ function textBox(s){
   if(k==='io') return {mode:'center',maxW:s.w*0.7};
   if(k==='annot') return {mode:'left',maxW:s.w-22,pad:16};
   if(k==='text') return {mode:'left',maxW:s.w-15,pad:8};
+  if(k==='wfphone'||k==='wftablet'||k==='wfnotebook'||k==='wfbrowser') return {mode:'below',maxW:Math.max(s.w,130)};
+  if(k==='wfinput'||k==='wfselect') return {mode:'left',maxW:s.w-(k==='wfselect'?s.h:24),pad:12};
+  if(k==='wfsearch') return {mode:'left',maxW:s.w-s.h-12,pad:s.h*0.9};
+  if(k==='wfcheck'||k==='wfradio') return {mode:'left',maxW:s.w-30,pad:Math.min(18,s.h*0.6)+10};
+  if(k==='wftoggle') return {mode:'left',maxW:s.w-50,pad:Math.min(20,s.h*0.62)*1.8+10};
   if(k==='paper'){ const lm=s.pp==='lined'||!s.pp?Math.max(36,s.w*0.12):22; return {mode:'left',maxW:s.w-lm-18,pad:lm+6,top:paperTop(s)}; }
   if(k==='tri') return {mode:'center',maxW:s.w*0.5,dy:s.h*0.16,grow:1.4};
   if(k==='hex') return {mode:'center',maxW:s.w*0.7};
@@ -2537,10 +2604,10 @@ function mkShape(kind,cx,cy){
   const d=KINDS[kind];
   if(kind==='frame') return {id:nid(),type:'shape',kind,x:snap(cx-d.w/2),y:snap(cy-d.h/2),w:d.w,h:d.h,text:'',fill:'none',stroke:INK,sw:2,ord:frames().reduce((m,f)=>Math.max(m,f.ord||0),0)+1};
   /* Neue Elemente: gut lesbare Schrift (Text 24 px, Formen 18 px, Listen 20 px); ältere Boards behalten ihre Größen */
-  const fs=kind==='text'?24:(d.list||d.chk||kind==='paper')?20:18;
+  const fs=d.fs||(kind==='text'?24:(d.list||d.chk||kind==='paper')?20:18);
   if(kind==='paper'){ const dt=new Date().toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'});   /* oben Datum, darunter fette Überschrift */
     return {id:nid(),type:'shape',kind,x:snap(cx-d.w/2),y:snap(cy-d.h/2),w:d.w,h:d.h,text:dt+'\nÜberschrift\n',pf:['','b',''],fill:d.fill,stroke:INK,sw:2,fs}; }
-  return {id:nid(),type:'shape',kind:d.as||kind,x:snap(cx-d.w/2),y:snap(cy-d.h/2),w:d.w,h:d.h,text:d.text||'',fill:d.fill||'#ffffff',stroke:INK,sw:2,fs,...(d.list?{list:true}:{}),...(d.chk?{pf:String(d.text).split('\n').map(()=>'c')}:{})};
+  return {id:nid(),type:'shape',kind:d.as||kind,x:snap(cx-d.w/2),y:snap(cy-d.h/2),w:d.w,h:d.h,text:d.text||'',fill:d.fill||'#ffffff',stroke:d.stroke||INK,sw:d.sw||2,fs,...(d.ff?{ff:d.ff}:{}),...(d.list?{list:true}:{}),...(d.chk?{pf:String(d.text).split('\n').map(()=>'c')}:{})};
 }
 function mkTable(colW,rowH,heads){
   return {id:nid(),type:'shape',kind:'table',x:0,y:0,w:sum(colW),h:sum(rowH),colW,rowH,
@@ -2671,7 +2738,7 @@ function paperContent(p){   /* Notizblatt: was darauf liegt (Mitte auf dem Blatt
   return out;
 }
 function withPaperContent(ids){ const out=new Set(ids);
-  for(const id of ids){ const p=byId(id); if(p&&p.kind==='paper') paperContent(p).forEach(i=>out.add(i)); }
+  for(const id of ids){ const p=byId(id); if(p&&CARRY.has(p.kind)) paperContent(p).forEach(i=>out.add(i)); }
   return out; }
 function deleteSel(){ if(!sel.size) return;
   const ids=new Set([...withPaperContent(sel)].filter(id=>{ const i=byId(id); return i&&!i.lock; }));
@@ -3165,7 +3232,7 @@ function movers(){
   const ids=new Set(sel);
   if([...sel].some(id=>(byId(id)||{}).kind==='frame')) assignFrames();
   for(const id of sel){ const p=byId(id); if(!p||p.type!=='shape'||!isBox(p.kind)) continue;
-    if(p.kind==='paper'){ paperContent(p).forEach(i=>ids.add(i)); continue; }
+    if(CARRY.has(p.kind)){ paperContent(p).forEach(i=>ids.add(i)); continue; }
     for(const o of doc.items){ if(o.id===p.id||o.type==='conn'||o.lock||o.kind==='frame') continue;
       const b=bbox(o),cx=b.x+b.w/2,cy=b.y+b.h/2;
       if(p.kind==='frame'?o.fr===p.id:(cx>p.x&&cx<p.x+p.w&&cy>p.y&&cy<p.y+p.h)) ids.add(o.id); } }
@@ -3190,6 +3257,7 @@ function touchPair(){ const rc=svg.getBoundingClientRect(),[p,q]=[...touches.val
   return {d:Math.hypot(p.x-q.x,p.y-q.y)||1,mx:(p.x+q.x)/2-rc.left,my:(p.y+q.y)/2-rc.top}; }
 
 svg.addEventListener('pointerdown',e=>{
+  { const ae=document.activeElement; if(ae&&ae!==editor&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)) ae.blur(); }   /* z. B. Formsuche: Tasten wie Entf wirken danach wieder auf die Tafel */
   if(e.pointerType==='mouse'&&e.button===2) return;
   e.preventDefault(); finishEdit(); closeMenu();
   if(e.pointerType==='touch'&&!coarse){ coarse=true; renderOverlay(); } else if(e.pointerType==='mouse'&&coarse){ coarse=false; }
@@ -4657,9 +4725,9 @@ function tplPreview(t){
 }
 function openTpl(){
   closeMenu(); const g=$('tplGrid');
-  if(!g.dataset.done){ const ord={Alltag:0,Unterricht:1,Beruf:2}, ks=i=>TKAT[TEMPLATES[i].name]||'Beruf';
+  if(!g.dataset.done){ const ord={Alltag:0,Unterricht:1,Beruf:2,Webdesign:3}, ks=i=>TKAT[TEMPLATES[i].name]||'Beruf';
     g.innerHTML=TEMPLATES.map((t,i)=>i).sort((a,b)=>ord[ks(a)]-ord[ks(b)]||a-b).map(i=>{ const t=TEMPLATES[i], k=ks(i); return `<button type="button" class="tc" data-t="${i}" data-kat="${k}">${tplPreview(t)}<b>${esc(t.name)}</b><small><em style="color:var(--c-${TKAT_FARBE[k]})">${k}</em> · ${esc(t.info)}</small></button>`; }).join(''); g.dataset.done='1';
-    $('tplFilt').innerHTML=[['*','Alle'],['Alltag','Alltag'],['Unterricht','Unterricht'],['Beruf','Beruf']].map(([k,n])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${k===tplKat}">${n}</button>`).join(''); }
+    $('tplFilt').innerHTML=[['*','Alle'],['Alltag','Alltag'],['Unterricht','Unterricht'],['Beruf','Beruf'],['Webdesign','Webdesign']].map(([k,n])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${k===tplKat}">${n}</button>`).join(''); }
   tplFilter(tplKat);
   $('tplDlg').hidden=false; const b=$('tplBox'); b.scrollTop=0; b.focus({preventScroll:true});
 }
@@ -4717,6 +4785,79 @@ $('startArea').addEventListener('click',e=>{
   }
 });
 var saReady=true;
+/* ---------- Webdesign-Vorlagen: schlichte Wireframes in Geräte-Rahmen ---------- */
+function wfKit(K){
+  const GREY=new Set(['#f1f3f5','#f8f9fa','#dfe3e8']), onGrey=(x,y)=>K.out.some(i=>i.type==='shape'&&GREY.has(i.fill)&&x>=i.x&&x<=i.x+i.w&&y>=i.y&&y<=i.y+i.h);
+  const W=(k,x,y,w,h,t,o)=>{ const d=KINDS[k], tc=d.fill==='none'&&onGrey(x,y)?{tc:CARD_INK}:{};   /* Beschriftung ohne eigene Fläche auf Grau: dunkel */
+    return K.B(k,Math.round(x),Math.round(y),Math.round(w),Math.round(h),t==null?'':t,Object.assign({fill:d.fill,stroke:d.stroke,sw:d.sw,ff:'sans',fs:d.fs||14},tc,o||{})); };
+  const DEV=(k,x,y,w,h,label)=>{ W(k,x,y,w,h,label,{fs:16}); const S=devScreen(k,w,h); return {x:x+S.x,y:y+S.y,w:S.w,h:S.h}; };
+  /* Text auf grauer Fläche: dunkle Schrift, auch auf dunkler Tafel */
+  const T=(x,y,w,t,fs,o)=>{ const grey=onGrey(x,y);
+    return K.X(Math.round(x),Math.round(y),Math.round(w),t,fs||14,Object.assign({ff:'sans'},grey?{tc:CARD_INK}:{},o||{})); };
+  return {W,DEV,T};
+}
+/* Landingpage, je nach Breite drei-, zwei- oder einspaltig */
+function wfLanding(K,S,cols){
+  const {W}=wfKit(K), pad=cols===1?10:16, nav=cols===1?40:48, heroH=cols===3?190:cols===2?170:150, fh=cols===1?44:52;
+  W('wfnav',S.x,S.y,S.w,nav);
+  W('wfhero',S.x,S.y+nav,S.w,heroH,'Große Überschrift',{fs:cols===1?16:22});
+  W('wfbutton',S.x+S.w/2-(cols===1?55:65),S.y+nav+heroH-(cols===1?50:58),cols===1?110:130,cols===1?34:40,'Mehr erfahren',{fs:13});
+  const gap=cols===1?0:14, cw=(S.w-2*pad-(cols-1)*gap)/cols, top=S.y+nav+heroH+pad, ch=Math.min(cols===1?150:180,S.h-nav-heroH-fh-2*pad);
+  for(let i=0;i<cols;i++) W('wfcard',S.x+pad+i*(cw+gap),top,cw,ch);
+  W('wffooter',S.x,S.y+S.h-fh,S.w,fh,'Footer',{fs:12});
+}
+TEMPLATES.push(
+ {name:'Responsive-Ansicht',info:'Dieselbe Landingpage auf Notebook, Tablet und Smartphone nebeneinander',make(K){ const {H}=K, {DEV}=wfKit(K);
+   H(0,0,1700,'Responsive-Ansicht: Landingpage',26);
+   wfLanding(K,DEV('wfnotebook',0,70,900,600,'Notebook'),3);
+   wfLanding(K,DEV('wftablet',960,60,400,560,'Tablet'),2);
+   wfLanding(K,DEV('wfphone',1420,90,260,540,'Smartphone'),1); }},
+ {name:'Landingpage',info:'Startseite im Browser: Navigation, Einstieg mit Bild, drei Vorteile, Aufruf, Footer',make(K){ const {H}=K, {W,DEV,T}=wfKit(K);
+   H(0,0,1000,'Landingpage',26); const S=DEV('wfbrowser',0,60,1000,860,'');
+   W('wfnav',S.x,S.y,S.w,56);
+   W('wfsection',S.x,S.y+56,S.w,300,'',{fill:'#f1f3f5'});
+   T(S.x+50,S.y+110,430,'Große Überschrift für das Angebot',28,{bold:true}); W('wftext',S.x+50,S.y+200,400,56);
+   W('wfbutton',S.x+50,S.y+280,170,46,'Jetzt starten'); W('wfbutton',S.x+236,S.y+280,150,46,'Mehr erfahren',{fill:'#ffffff'});
+   W('wfimage',S.x+540,S.y+86,410,240);
+   const fy=S.y+400; for(let i=0;i<3;i++){ const x=S.x+50+i*310; W('wficon',x,fy,48,48); T(x,fy+62,260,'Vorteil '+(i+1),18,{bold:true}); W('wftext',x,fy+100,260,56); }
+   W('wfsection',S.x+50,S.y+600,S.w-100,120,'',{fill:'#f1f3f5'}); T(S.x+80,S.y+630,500,'Überzeugt? Dann los.',22,{bold:true}); W('wfbutton',S.x+S.w-260,S.y+640,170,46,'Kontakt');
+   W('wffooter',S.x,S.y+S.h-60,S.w,60,'Footer'); }},
+ {name:'Login',info:'Anmeldung auf dem Smartphone: E-Mail, Passwort, Angemeldet bleiben',make(K){ const {H}=K, {W,DEV,T}=wfKit(K);
+   H(0,0,420,'Login',26); const S=DEV('wfphone',40,60,300,620,'Smartphone'), x=S.x+22, w=S.w-44;
+   W('wficon',S.x+S.w/2-32,S.y+50,64,64); T(x,S.y+136,w,'Anmelden',24,{bold:true,al:'center'});
+   T(x,S.y+186,w,'E-Mail',13,{}); W('wfinput',x,S.y+214,w,44,'name@beispiel.de');
+   T(x,S.y+266,w,'Passwort',13,{}); W('wfinput',x,S.y+294,w,44,'••••••••');
+   W('wfcheck',x,S.y+352,w,32,'Angemeldet bleiben',{fs:14});
+   W('wfbutton',x,S.y+402,w,46,'Anmelden'); T(x,S.y+464,w,'Passwort vergessen?',13,{al:'center',ul:true}); }},
+ {name:'Shop-Übersicht',info:'Produktliste im Browser: Suche, Filter in der Sidebar, Produktkarten',make(K){ const {H}=K, {W,DEV,T}=wfKit(K);
+   H(0,0,1100,'Shop-Übersicht',26); const S=DEV('wfbrowser',0,60,1100,840,'');
+   W('wfnav',S.x,S.y,S.w,56); W('wfsearch',S.x+S.w/2-170,S.y+8,300,40,'Produkte suchen');
+   W('wfsidebar',S.x+20,S.y+80,210,S.h-170,''); T(S.x+36,S.y+96,180,'Filter',18,{bold:true});
+   ['Neu','Im Angebot','Auf Lager','Kostenloser Versand'].forEach((t,i)=>W('wfcheck',S.x+36,S.y+138+i*42,180,32,t,{fs:14}));
+   T(S.x+36,S.y+320,180,'Preis',16,{bold:true}); W('wfselect',S.x+36,S.y+352,178,40,'Alle Preise',{fs:13});
+   for(let i=0;i<6;i++){ const c=i%3, r=Math.floor(i/3); W('wfcard',S.x+260+c*270,S.y+80+r*320,250,300); }
+   W('wffooter',S.x,S.y+S.h-60,S.w,60,'Footer'); }},
+ {name:'Blog-Artikel',info:'Artikelseite im Browser: Titel, Autor, Bild, Text, Sidebar',make(K){ const {H}=K, {W,DEV,T}=wfKit(K);
+   H(0,0,1000,'Blog-Artikel',26); const S=DEV('wfbrowser',0,60,1000,900,'');
+   W('wfnav',S.x,S.y,S.w,56);
+   T(S.x+50,S.y+86,620,'Überschrift des Artikels',30,{bold:true});
+   W('wfavatar',S.x+50,S.y+144,44,44); T(S.x+106,S.y+152,400,'Vorname Nachname · 12. März',14,{});
+   W('wfimage',S.x+50,S.y+210,620,280);
+   W('wftext',S.x+50,S.y+516,620,98); W('wftext',S.x+50,S.y+630,620,84);
+   W('wfsidebar',S.x+710,S.y+86,240,520,''); T(S.x+728,S.y+100,200,'Beliebte Artikel',17,{bold:true});
+   for(let i=0;i<3;i++){ W('wfimage',S.x+728,S.y+144+i*110,80,80); W('wftext',S.x+820,S.y+150+i*110,112,56); }
+   W('wffooter',S.x,S.y+S.h-60,S.w,60,'Footer'); }},
+ {name:'Dashboard',info:'Übersicht auf dem Notebook: Menü, Kennzahlen, Diagramm, Tabelle',make(K){ const {H}=K, {W,DEV,T}=wfKit(K);
+   H(0,0,1100,'Dashboard',26); const S=DEV('wfnotebook',0,60,1100,740,'Notebook');
+   W('wfsidebar',S.x,S.y,170,S.h,''); W('wficon',S.x+20,S.y+20,40,40); ['Übersicht','Berichte','Kunden','Einstellungen'].forEach((t,i)=>T(S.x+20,S.y+90+i*44,130,t,15,{bold:i===0}));
+   const x0=S.x+190, w0=S.w-210;
+   W('wfsearch',x0,S.y+18,280,40,'Suchen'); W('wfavatar',S.x+S.w-64,S.y+16,44,44);
+   const kw=(w0-3*16)/4; ['Umsatz','Bestellungen','Kunden','Zufriedenheit'].forEach((t,i)=>{ W('wfsection',x0+i*(kw+16),S.y+80,kw,100,''); T(x0+i*(kw+16)+16,S.y+92,kw-32,t,14); T(x0+i*(kw+16)+16,S.y+118,kw-32,'1.234',26,{bold:true}); });
+   W('wfimage',x0,S.y+200,w0*0.6-8,S.h-220,'Diagramm',{fs:16});
+   W('wfsection',x0+w0*0.6+8,S.y+200,w0*0.4-8,S.h-220,''); T(x0+w0*0.6+24,S.y+212,w0*0.4-40,'Letzte Bestellungen',15,{bold:true}); W('wftext',x0+w0*0.6+24,S.y+250,w0*0.4-40,S.h-290); }}
+);
+Object.assign(TKAT,{'Responsive-Ansicht':'Webdesign','Landingpage':'Webdesign','Login':'Webdesign','Shop-Übersicht':'Webdesign','Blog-Artikel':'Webdesign','Dashboard':'Webdesign'});
+TKAT_FARBE.Webdesign='mint';
 /* ---------- Präsentation: Folie für Folie im Vollbild, mit Laserpointer ---------- */
 const presEl=$('pres'), presSvg=$('presSvg'), laserEl=$('laser'), trailEl=$('laserTrail');
 let pres=null;

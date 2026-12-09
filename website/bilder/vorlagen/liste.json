@@ -60,10 +60,28 @@
   "h": 229
  },
  {
+  "name": "Netzplan",
+  "datei": "netzplan.webp",
+  "w": 900,
+  "h": 710
+ },
+ {
+  "name": "Netzplan – Präsentation",
+  "datei": "netzplan-praesentation.webp",
+  "w": 900,
+  "h": 545
+ },
+ {
+  "name": "Netzplan – Quiz",
+  "datei": "netzplan-quiz.webp",
+  "w": 900,
+  "h": 537
+ },
+ {
   "name": "Mindmap",
   "datei": "mindmap.webp",
   "w": 900,
-  "h": 535
+  "h": 561
  },
  {
   "name": "SWOT-Analyse",
@@ -148,6 +166,42 @@
   "datei": "scrum-board.webp",
   "w": 900,
   "h": 475
+ },
+ {
+  "name": "Responsive-Ansicht",
+  "datei": "responsive-ansicht.webp",
+  "w": 900,
+  "h": 371
+ },
+ {
+  "name": "Landingpage",
+  "datei": "landingpage.webp",
+  "w": 900,
+  "h": 832
+ },
+ {
+  "name": "Login",
+  "datei": "login.webp",
+  "w": 900,
+  "h": 1412
+ },
+ {
+  "name": "Shop-Übersicht",
+  "datei": "shop-uebersicht.webp",
+  "w": 900,
+  "h": 745
+ },
+ {
+  "name": "Blog-Artikel",
+  "datei": "blog-artikel.webp",
+  "w": 900,
+  "h": 866
+ },
+ {
+  "name": "Dashboard",
+  "datei": "dashboard.webp",
+  "w": 900,
+  "h": 635
  },
  {
   "name": "Quiz",

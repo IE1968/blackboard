@@ -3,10 +3,10 @@ function mkShape(kind,cx,cy){
   const d=KINDS[kind];
   if(kind==='frame') return {id:nid(),type:'shape',kind,x:snap(cx-d.w/2),y:snap(cy-d.h/2),w:d.w,h:d.h,text:'',fill:'none',stroke:INK,sw:2,ord:frames().reduce((m,f)=>Math.max(m,f.ord||0),0)+1};
   /* Neue Elemente: gut lesbare Schrift (Text 24 px, Formen 18 px, Listen 20 px); ältere Boards behalten ihre Größen */
-  const fs=kind==='text'?24:(d.list||d.chk||kind==='paper')?20:18;
+  const fs=d.fs||(kind==='text'?24:(d.list||d.chk||kind==='paper')?20:18);
   if(kind==='paper'){ const dt=new Date().toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'});   /* oben Datum, darunter fette Überschrift */
     return {id:nid(),type:'shape',kind,x:snap(cx-d.w/2),y:snap(cy-d.h/2),w:d.w,h:d.h,text:dt+'\nÜberschrift\n',pf:['','b',''],fill:d.fill,stroke:INK,sw:2,fs}; }
-  return {id:nid(),type:'shape',kind:d.as||kind,x:snap(cx-d.w/2),y:snap(cy-d.h/2),w:d.w,h:d.h,text:d.text||'',fill:d.fill||'#ffffff',stroke:INK,sw:2,fs,...(d.list?{list:true}:{}),...(d.chk?{pf:String(d.text).split('\n').map(()=>'c')}:{})};
+  return {id:nid(),type:'shape',kind:d.as||kind,x:snap(cx-d.w/2),y:snap(cy-d.h/2),w:d.w,h:d.h,text:d.text||'',fill:d.fill||'#ffffff',stroke:d.stroke||INK,sw:d.sw||2,fs,...(d.ff?{ff:d.ff}:{}),...(d.list?{list:true}:{}),...(d.chk?{pf:String(d.text).split('\n').map(()=>'c')}:{})};
 }
 function mkTable(colW,rowH,heads){
   return {id:nid(),type:'shape',kind:'table',x:0,y:0,w:sum(colW),h:sum(rowH),colW,rowH,
@@ -137,7 +137,7 @@ function paperContent(p){   /* Notizblatt: was darauf liegt (Mitte auf dem Blatt
   return out;
 }
 function withPaperContent(ids){ const out=new Set(ids);
-  for(const id of ids){ const p=byId(id); if(p&&p.kind==='paper') paperContent(p).forEach(i=>out.add(i)); }
+  for(const id of ids){ const p=byId(id); if(p&&CARRY.has(p.kind)) paperContent(p).forEach(i=>out.add(i)); }
   return out; }
 function deleteSel(){ if(!sel.size) return;
   const ids=new Set([...withPaperContent(sel)].filter(id=>{ const i=byId(id); return i&&!i.lock; }));

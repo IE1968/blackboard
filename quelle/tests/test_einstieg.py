@@ -23,7 +23,7 @@ try:
   d=pg.evaluate(READ); check('Beliebte Vorlage antippen fügt sie ein',len(d['items'])>5 and pg.is_hidden('#startArea'))
   # Vorlagen im Menü, Filter, ✕
   pg.keyboard.press('Control+z'); pg.wait_for_timeout(300); pg.click('#startArea .saLink[data-sa="tpl"]'); pg.wait_for_timeout(300)
-  check('Vorlagen-Galerie mit Filtern',pg.is_visible('#tplDlg') and pg.locator('#tplFilt .chip').count()==4)
+  check('Vorlagen-Galerie mit Filtern',pg.is_visible('#tplDlg') and pg.locator('#tplFilt .chip').count()==5)
   pg.click('#tplFilt [data-k="Alltag"]'); n=pg.locator('#tplGrid .tc:visible').count()
   check('Filter „Alltag“ zeigt nur Alltag',n==3,str(n))
   pg.click('#tplFilt [data-k="*"]'); check('Filter „Alle“',pg.locator('#tplGrid .tc:visible').count()>20)

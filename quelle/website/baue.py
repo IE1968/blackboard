@@ -188,7 +188,7 @@ vorl = f'<section class="karte bereich" style="--c:{GOLD}"><div class="b-oben"><
 
 # ---------------------------------------------------------------- Funktionen
 GRUPPEN = [('zeichnen','Zeichnen &amp; Schreiben',CORAL,'pen',['Bleistift, Kugelschreiber, Füller und Formstift','Aquarell, Borstenpinsel, Kreide, Kalligrafie und Sprühpinsel','Lineal, Geodreieck, Winkelmesser, Zirkel und Schablone','Digitale Stifte mit hoher Druckempfindlichkeit','Text auf dem Board, Absätze einzeln formatierbar','Stifte gleichen sich zwischen deinen Geräten ab']),
-           ('formen','Formen &amp; Diagramme',VIOLET,'flow',['Über 100 Formen zum Hineinziehen, mit Suche','BPMN 2.0, Flussdiagramm, UML, ER-Diagramm, Netzwerk, Struktogramm','Pfeile docken magnetisch an','Hilfslinien und Einrasten am Raster']),
+           ('formen','Formen &amp; Diagramme',VIOLET,'flow',['Über 100 Formen zum Hineinziehen, mit Suche','BPMN 2.0, Flussdiagramm, UML, ER-Diagramm, Netzwerk, Struktogramm','Webdesign: Geräte-Rahmen, Seitenbereiche und Bausteine für Wireframes','Pfeile docken magnetisch an','Hilfslinien und Einrasten am Raster']),
            ('bausteine','Bausteine',GOLD,'kanban',['Tabellen','Kanban- und Scrum-Boards','Checklisten zum Abhaken, Aufzählungen und Mindmaps','Vorlagen: Einkaufsliste, Wochenplaner, SWOT, Retro und mehr']),
            ('zusammen','Zusammenarbeit',MINT,'live',['Live auf mehreren Geräten gleichzeitig','Gäste per Link – ohne Konto','Nur-ansehen-Links','Links laufen auf Wunsch automatisch ab']),
            ('unterricht','Unterricht',BLUE,'quiz',['Live-Quiz per Handy: QR-Code scannen, antworten, Rangliste','Quiz-Folien mit Lösung, auch als Umfrage ohne Punkte','Präsentieren mit Folienübergängen, Einblenden und Laserpointer','Tafelflächen wie Tafelgrün, Schiefer, Nacht']),
@@ -217,23 +217,24 @@ def anleitung():
 # ---------------------------------------------------------------- Vorlagen
 # Vorlagen der App: Vorschaubilder erzeugt quelle/website/vorlagen_bilder.py (website/bilder/vorlagen/)
 VKAT = {'Einkaufsliste':'Alltag','Wochenplaner':'Alltag','To-do-Liste':'Alltag',
-        'Quiz':'Unterricht','Mindmap':'Unterricht','Zahlenstrahl 0–20':'Unterricht','Zahlenstrahl 0–100':'Unterricht','Zeitstrahl':'Unterricht','Zeitstrahl senkrecht':'Unterricht','PDCA-Zyklus':'Unterricht','5-Why-Analyse':'Unterricht','Ishikawa-Diagramm':'Unterricht'}
+        'Quiz':'Unterricht','Mindmap':'Unterricht','Zahlenstrahl 0–20':'Unterricht','Zahlenstrahl 0–100':'Unterricht','Zeitstrahl':'Unterricht','Zeitstrahl senkrecht':'Unterricht','PDCA-Zyklus':'Unterricht','5-Why-Analyse':'Unterricht','Ishikawa-Diagramm':'Unterricht',
+        'Responsive-Ansicht':'Webdesign','Landingpage':'Webdesign','Login':'Webdesign','Shop-Übersicht':'Webdesign','Blog-Artikel':'Webdesign','Dashboard':'Webdesign'}
 VINFO_EXTRA = {'Quiz':'Frage mit Antworten – live per Handy oder mit „Lösung“ in der Präsentation','Kanban-Board':'To Do, In Arbeit, Erledigt','Scrum-Board':'Backlog, Sprint, Review','Mindmap':'Thema mit Zweigen, per „+ Zweig“ erweiterbar'}
 def vorlagen_infos():
-    js = open(os.path.join(HIER,'..','js','14-vorlagen.js'),encoding='utf-8').read()
+    js = open(os.path.join(HIER,'..','js','14-vorlagen.js'),encoding='utf-8').read()+open(os.path.join(HIER,'..','js','14c-webvorlagen.js'),encoding='utf-8').read()
     return dict(re.findall(r"\{name:'([^']+)',info:'([^']+)'", js))
 def vorlagen():
-    KAT={'Alltag':CORAL,'Unterricht':BLUE,'Beruf':VIOLET}
+    KAT={'Alltag':CORAL,'Unterricht':BLUE,'Beruf':VIOLET,'Webdesign':MINT}
     liste = json.load(open(os.path.join(ZIEL,'bilder','vorlagen','liste.json'),encoding='utf-8'))
     infos = vorlagen_infos(); infos.update(VINFO_EXTRA)
-    reihen = {'Alltag':0,'Unterricht':1,'Beruf':2}
+    reihen = {'Alltag':0,'Unterricht':1,'Beruf':2,'Webdesign':3}
     liste.sort(key=lambda v: reihen[VKAT.get(v['name'],'Beruf')])
     def kachel(v):
         k = VKAT.get(v['name'],'Beruf')
         return (f'<a class="vk karte" href="{APP}" data-kat="{k}" style="--c:{KAT[k]}"><span class="vbild"><img src="bilder/vorlagen/{v["datei"]}" width="{v["w"]}" height="{v["h"]}" loading="lazy" alt="Vorlage {v["name"]} in der App"><em>{k}</em></span>'
                 f'<span class="vname">{v["name"]}{ic("arrow")}</span><span class="vinfo">{infos.get(v["name"],"")}</span></a>')
     kacheln = ''.join(kachel(v) for v in liste)
-    filt = ''.join(f'<button type="button" class="filter" data-kat="{k}" aria-pressed="{str(i==0).lower()}" style="--c:{c}">{k if k!="*" else "Alle"}</button>' for i,(k,c) in enumerate([('*',BLUE),('Alltag',CORAL),('Unterricht',BLUE),('Beruf',VIOLET)]))
+    filt = ''.join(f'<button type="button" class="filter" data-kat="{k}" aria-pressed="{str(i==0).lower()}" style="--c:{c}">{k if k!="*" else "Alle"}</button>' for i,(k,c) in enumerate([('*',BLUE),('Alltag',CORAL),('Unterricht',BLUE),('Beruf',VIOLET),('Webdesign',MINT)]))
     haupt = karte(f'<p class="marker" style="--c:var(--gold)">{ic("grid")}Vorlagen</p><h1>Vorlagen</h1><p class="lead">So sehen die {len(liste)} Vorlagen in der App aus. Du findest sie links in der Formenleiste unter <b>Vorlagen → Alle Vorlagen</b> – alles lässt sich frei anpassen.</p><p class="filterzeile" role="group" aria-label="Vorlagen filtern">{filt}</p>') + vorl + f'<div class="raster3" id="vorlagen">{kacheln}</div>'
     kontext = ''
     seite('vorlagen.html','Vorlagen','Vorlagen',haupt,kontext,'Vorlagen für Skizix: Einkaufsliste, Wochenplaner, Kanban, SWOT, Mindmap, Gantt, Retro und mehr – so sehen sie in der App aus.')

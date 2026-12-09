@@ -146,7 +146,32 @@ const KINDS={
   netap:{label:'WLAN',w:70,h:70},
   netphone:{label:'Smartphone',w:40,h:70},
   netcloud:{label:'Internet',as:'cloud',w:150,h:95,text:'Internet'},
-  netdb:{label:'Speicher',as:'db',w:80,h:80}
+  netdb:{label:'Speicher',as:'db',w:80,h:80},
+  /* Webdesign (schlicht, grau wie ein Wireframe): Geräte nehmen ihren Inhalt beim Verschieben mit */
+  wfphone:{label:'Smartphone-Rahmen',w:260,h:540,fill:'#ffffff',stroke:'#8a94a0',sw:1.5,ff:'sans'},
+  wftablet:{label:'Tablet-Rahmen',w:400,h:560,fill:'#ffffff',stroke:'#8a94a0',sw:1.5,ff:'sans'},
+  wfnotebook:{label:'Notebook-Rahmen',w:900,h:600,fill:'#ffffff',stroke:'#8a94a0',sw:1.5,ff:'sans'},
+  wfbrowser:{label:'Browser-Fenster',w:800,h:540,fill:'#ffffff',stroke:'#8a94a0',sw:1.5,ff:'sans'},
+  wfnav:{label:'Navigation',w:600,h:52,fill:'#f1f3f5',stroke:'#8a94a0',sw:1.5,ff:'sans'},
+  wfheader:{label:'Header',w:600,h:90,fill:'#f1f3f5',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Header',fs:16},
+  wfhero:{label:'Einstiegs-bereich',w:600,h:240,fill:'#f1f3f5',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Große Überschrift',fs:22},
+  wfsection:{label:'Section',w:600,h:180,fill:'#f8f9fa',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Section',fs:16},
+  wfsidebar:{label:'Sidebar',w:170,h:380,fill:'#f1f3f5',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Sidebar',fs:15},
+  wffooter:{label:'Footer',w:600,h:70,fill:'#dfe3e8',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Footer',fs:15},
+  wfburger:{label:'Menü-Symbol',w:44,h:44,fill:'#ffffff',stroke:'#8a94a0',sw:1.5,ff:'sans'},
+  wfbutton:{label:'Button',w:140,h:44,fill:'#dfe3e8',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Button',fs:15},
+  wfinput:{label:'Eingabe-feld',w:240,h:44,fill:'#ffffff',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Eingabe',fs:15},
+  wfsearch:{label:'Suchfeld',w:240,h:44,fill:'#ffffff',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Suchen',fs:15},
+  wfselect:{label:'Auswahl-liste',w:220,h:44,fill:'#ffffff',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Auswählen',fs:15},
+  wfcheck:{label:'Checkbox',w:170,h:32,fill:'none',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Option',fs:15},
+  wfradio:{label:'Options-feld',w:170,h:32,fill:'none',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Option',fs:15},
+  wftoggle:{label:'Um-schalter',w:170,h:32,fill:'none',stroke:'#8a94a0',sw:1.5,ff:'sans',text:'Ein',fs:15},
+  wftabs:{label:'Reiter',w:360,h:44,fill:'#f1f3f5',stroke:'#8a94a0',sw:1.5,ff:'sans'},
+  wfcard:{label:'Inhalts-karte',w:200,h:240,fill:'#ffffff',stroke:'#8a94a0',sw:1.5,ff:'sans'},
+  wfimage:{label:'Bild-Platzhalter',w:220,h:150,fill:'#f1f3f5',stroke:'#8a94a0',sw:1.5,ff:'sans'},
+  wftext:{label:'Text-Platzhalter',w:260,h:84,fill:'none',stroke:'#8a94a0',sw:1.5,ff:'sans'},
+  wfavatar:{label:'Avatar',w:56,h:56,fill:'#f1f3f5',stroke:'#8a94a0',sw:1.5,ff:'sans'},
+  wficon:{label:'Symbol',w:40,h:40,fill:'#f1f3f5',stroke:'#8a94a0',sw:1.5,ff:'sans'}
 };
 const GROUPS=[['Allgemein',['lineArrow','linePlain','rect','gSquare','gRound','ellipse','gCircle','tri','gDia','hex','trap','para','star','arrowr','arrowlr','bubble','cloud','cross','note','paper','bullets','checklist','image','table','card']],
   ['Vorlagen',['kanban','scrum','mindmap']],
@@ -156,7 +181,8 @@ const GROUPS=[['Allgemein',['lineArrow','linePlain','rect','gSquare','gRound','e
   ['BPMN',['evstart','evmid','evend','evmsg','evtimer','evmidmsg','evmidtimer','evendmsg','evterm','everr','round','taskuser','tasksvc','tasksend','taskrecv','subproc','callact','gwx','gwplus','gwo','gwev','flowseq','flowmsg','flowassoc','pool','lane','poollanes','data','datastore','annot','bgroup']],
   ['ER-Diagramm',['erent','erweak','errel','erattr','erkey','ertable']],
   ['UML',['umlclass','umliface','umlactor','umlcase','umlpkg','umlnote','umllife']],
-  ['Struktogramm',['nsstmt','nsif','nsloop','nsloopf','nscall']]];
+  ['Struktogramm',['nsstmt','nsif','nsloop','nsloopf','nscall']],
+  ['Webdesign',['wfphone','wftablet','wfnotebook','wfbrowser','wfnav','wfheader','wfhero','wfsection','wfsidebar','wffooter','wfburger','wfbutton','wfinput','wfsearch','wfselect','wfcheck','wfradio','wftoggle','wftabs','wfcard','wfimage','wftext','wfavatar','wficon']]];
 
 const $=id=>document.getElementById(id);
 const svg=$('board'), worldG=$('world'), itemsG=$('items'), overlayG=$('overlay'), gridP=$('grid');
@@ -186,7 +212,15 @@ const byId=id=>doc.items.find(i=>i.id===id);
 const DEV=(()=>{ let d=null; try{ d=localStorage.getItem('skizix-dev'); }catch(e){} if(!d||!/^[a-z0-9]{4}$/.test(d)){ d=Math.random().toString(36).slice(2,6).padEnd(4,'0'); try{ localStorage.setItem('skizix-dev',d); }catch(e){} } return d; })();
 const nid=()=>'i'+(++doc.n)+'_'+DEV;   /* Gerätekennung im Namen: zwei Geräte am selben Live-Board vergeben nie dieselbe ID */
 const isSq=k=>k.startsWith('ev')||k.startsWith('gw');
-const isBox=k=>k==='pool'||k==='table'||k==='nsloop'||k==='nsloopf'||k==='frame'||k==='paper';
+const CARRY=new Set(['paper','wfphone','wftablet','wfnotebook','wfbrowser']);   /* nehmen beim Verschieben, Kopieren und Löschen mit, was darauf liegt */
+const isBox=k=>k==='pool'||k==='table'||k==='nsloop'||k==='nsloopf'||k==='frame'||CARRY.has(k);
+/* Bildschirmfläche der Geräte-Rahmen (für Vorlagen und zum Zeichnen) */
+function devScreen(k,w,h){
+  if(k==='wfphone') return {x:w*0.045,y:h*0.07,w:w*0.91,h:h*0.87};
+  if(k==='wftablet') return {x:w*0.05,y:h*0.045,w:w*0.9,h:h*0.91};
+  if(k==='wfnotebook') return {x:w*0.065,y:h*0.035,w:w*0.87,h:h*0.82};
+  if(k==='wfbrowser'){ const bh=Math.min(38,h*0.14); return {x:0,y:bh,w:w,h:h-bh}; }
+  return {x:0,y:0,w,h}; }
 const noDock=k=>k==='pool'||k==='table'||k==='frame'||k==='bgroup'||k==='check';
 function isDark(c){ if(!/^#[0-9a-f]{6}$/i.test(c))return false; const n=parseInt(c.slice(1),16); return (0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))/255<0.45; }
 function measure(t){ mctx.font=(ITAL?'italic ':'')+(BOLD?'600 ':'')+FS+'px '+FAM; return mctx.measureText(t).width; }
