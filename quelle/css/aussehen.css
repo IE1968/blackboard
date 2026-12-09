@@ -32,7 +32,7 @@ header{position:relative;min-width:0;zoom:var(--ui);border-bottom:1px solid var(
 .bar::-webkit-scrollbar{display:none}
 .brand{display:flex;align-items:center;gap:8px;color:var(--fg);font:900 30px/1 var(--display);letter-spacing:0;white-space:nowrap;padding:2px 6px 2px 0}
 .brand .logo{height:30px;width:auto;aspect-ratio:34/30;flex:none}
-.brand .wm{height:.6em;width:auto;aspect-ratio:3490/690;flex:none}
+.brand .wm{height:.6em;width:auto;aspect-ratio:2540/640;flex:none}
 .grp{display:flex;align-items:center;gap:2px}
 .sep{width:1px;align-self:stretch;background:var(--line);margin:4px 0}
 .tb{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:50px;padding:6px 5px 5px;font-size:11px;font-weight:500;color:var(--muted);white-space:nowrap;border-radius:10px}
