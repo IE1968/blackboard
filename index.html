@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-QQgegyLbDFLq+SI5PEiD7ys81jFKiV+J/mOSiXJxHZM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co http://127.0.0.1:* ws://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-NeJHScIXesKwWnCiqkX1qc/Cdj3GvdOn3QoxxiB7q8w='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co http://127.0.0.1:* ws://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Skizix</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#18181A">
@@ -442,9 +442,9 @@ body.touch #optsToggle::after{height:24px}
 body.eng1 .bar{gap:4px}
 body.eng1 #boardName{width:110px;min-width:80px}
 body.eng2 .brand .wm{height:.5em}
-body.eng3 .brand .wm{display:none}
+body.eng3 #keysBtn{display:none}
 body.eng4 #zoomOut,body.eng4 #zoomIn{display:none}
-body.eng5 #keysBtn{display:none}
+body.eng5 .brand .wm{display:none}
 /* Kopfleiste mit Beschriftung: etwas schmalere Knöpfe, damit die Wörter Platz haben */
 body:not(.nolabels):not(.compact) .tb{flex:none;min-width:44px;padding:5px 5px 4px;font-size:10.5px}
 body:not(.nolabels):not(.compact) #zoomGrp .tb{min-width:30px;padding:5px 3px}
@@ -3759,9 +3759,10 @@ function applyLayout(){
 function fitBar(){
   const c=document.body.classList, bar=document.querySelector('header .bar'); if(!bar) return;
   const voll=()=>bar.scrollWidth>bar.clientWidth+1, frei=()=>{ for(let i=1;i<=5;i++) c.remove('eng'+i); };
-  /* Erst mit Beschriftung verdichten (Name schmaler, Zoomknöpfe, Schriftzug); reicht das nicht, Beschriftungen weg und noch einmal */
+  /* Erst mit Beschriftung verdichten (Abstände, Name schmaler, Schriftzug kleiner); reicht das nicht, Beschriftungen weg
+     und weiter: Tastenkürzel-Knopf, Zoomknöpfe und erst ganz zum Schluss den Schriftzug ausblenden */
   frei(); c.remove('nolabels');
-  for(let i=1;i<=4&&voll();i++) c.add('eng'+i);
+  for(let i=1;i<=2&&voll();i++) c.add('eng'+i);
   if(voll()){ frei(); c.add('nolabels'); for(let i=1;i<=5&&voll();i++) c.add('eng'+i); }
 }
 addEventListener('load',fitBar);

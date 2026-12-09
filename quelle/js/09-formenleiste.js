@@ -54,9 +54,10 @@ function applyLayout(){
 function fitBar(){
   const c=document.body.classList, bar=document.querySelector('header .bar'); if(!bar) return;
   const voll=()=>bar.scrollWidth>bar.clientWidth+1, frei=()=>{ for(let i=1;i<=5;i++) c.remove('eng'+i); };
-  /* Erst mit Beschriftung verdichten (Name schmaler, Zoomknöpfe, Schriftzug); reicht das nicht, Beschriftungen weg und noch einmal */
+  /* Erst mit Beschriftung verdichten (Abstände, Name schmaler, Schriftzug kleiner); reicht das nicht, Beschriftungen weg
+     und weiter: Tastenkürzel-Knopf, Zoomknöpfe und erst ganz zum Schluss den Schriftzug ausblenden */
   frei(); c.remove('nolabels');
-  for(let i=1;i<=4&&voll();i++) c.add('eng'+i);
+  for(let i=1;i<=2&&voll();i++) c.add('eng'+i);
   if(voll()){ frei(); c.add('nolabels'); for(let i=1;i<=5&&voll();i++) c.add('eng'+i); }
 }
 addEventListener('load',fitBar);
