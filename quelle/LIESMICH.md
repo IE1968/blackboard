@@ -13,6 +13,7 @@ sondern immer die Dateien hier und danach neu bauen.
 | `css/schrift-tafel.css` | Eingebettete Schrift Roboto Mono (Menüs und Text auf der Tafel) |
 | `css/schrift-logo.css` | Eingebettete Schrift Doto (Schriftzug) |
 | `css/schrift-oberflaeche.css` | Eingebettete Schrift Plus Jakarta Sans (Menüs und Knöpfe) |
+| `css/schrift-kufidot.css` | Eingebettete eigene Schrift Kufidot (Punktraster, Variable Font 100–900), bereit für Schriftzug und Akzente |
 | `js/01-grundlagen.js` … `js/19-beispiel-start.js` | Das Programm, nach Themen getrennt. Die Nummern legen die Reihenfolge fest. `19-beispiel-start.js` schließt den gemeinsamen Rahmen, neue Dateien müssen davor einsortiert werden (z. B. `18c-quiz.js`). |
 | `js/18b-qr.js`, `js/18c-quiz.js` | QR-Code und Live-Quiz: Beamer und Handys tauschen Fragen und Antworten nur über den Echtzeit-Kanal aus, ohne Datenbank. |
 | `supabase/` | Datenbank-Skripte für Supabase. Jedes Skript einmal im Supabase-Dashboard unter „SQL Editor“ ausführen. |
@@ -59,3 +60,5 @@ das Ergebnis steht im Reiter „Actions“.
 Roboto Mono: Copyright 2015 The Roboto Mono Project Authors. Doto: Copyright 2024 The Doto Project
 Authors. Plus Jakarta Sans: Copyright 2020 The Plus Jakarta Sans Project Authors. Alle unter der SIL
 Open Font License 1.1.
+
+Kufidot: eigene Schrift von Webdesign Ercetin (Copyright 2026), eingebunden in App (`css/schrift-kufidot.css`) und Website (`website/schriften/Kufidot.woff2`). Verwendung per `font-family: 'Kufidot'`, Stärken 100 bis 900.
