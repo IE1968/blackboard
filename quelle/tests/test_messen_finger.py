@@ -6,7 +6,7 @@ try:
  with sync_playwright() as p:
   br=p.chromium.launch(executable_path=CHROME); ctx=br.new_context(viewport={'width':1200,'height':850},has_touch=True); pg=ctx.new_page(); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)))
   pg.goto(URL); pg.wait_for_timeout(700); leeren(pg); pg.keyboard.press('Escape')
-  pg.click('#tools [data-instr-btn]'); pg.wait_for_timeout(120); pg.click('#drawPop [data-instr="lineal"]'); pg.wait_for_timeout(150)
+  werkzeug(pg,instr='lineal')
   cdp=ctx.new_cdp_session(pg)
   def t(typ,pts): cdp.send('Input.dispatchTouchEvent',{'type':typ,'touchPoints':[{'x':x,'y':y,'id':i} for i,(x,y) in enumerate(pts)]})
   def geste(c,r0,dang,steps=12):

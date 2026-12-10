@@ -51,3 +51,10 @@ def leeren(pg):
     openFile(pg)
     pg.evaluate("()=>{const r=document.querySelector('#boardList [data-b][aria-current=\"true\"]').closest('.bRow'); if(!r.classList.contains('open')) r.querySelector('.bM').click()}"); pg.wait_for_timeout(80)
     pg.click('#boardList [data-m="clear"]')
+
+def werkzeug(pg,var=None,instr=None):
+    """Knopf „Werkzeuge“ oben: Auswahl aufklappen und Stift, Pinsel, Marker, Radierer (var) oder Lineal und Co. (instr) wählen."""
+    if pg.locator('#drawPop[hidden]').count() or pg.get_attribute('#drawPop','data-g')!='werkzeug': pg.click('#tools [data-wz-btn]'); pg.wait_for_timeout(120)
+    if pg.locator('#drawPop[hidden]').count(): pg.click('#tools [data-wz-btn]'); pg.wait_for_timeout(120)
+    if var: pg.click(f'#drawPop [data-var="{var}"]'); pg.wait_for_timeout(80)
+    elif instr: pg.click(f'#drawPop [data-instr="{instr}"]'); pg.wait_for_timeout(150)

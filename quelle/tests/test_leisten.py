@@ -16,7 +16,7 @@ try:
   check('Oben Neues Board, Boards verwalten, Board laden, Board leeren, Board verschieben, Board löschen (ohne Symbole), dazu „⋯“ an jedem Board',pg.evaluate("()=>{const k=[...document.querySelectorAll('#menu > *')].filter(e=>e.id!=='curFold'); const i=k.findIndex(e=>e.dataset.m==='new'); return k[i+1].id==='manageBtn'&&k[i+2].dataset.m==='open'&&k[i+3].dataset.m==='clear'&&k[i+4].id==='curMove'&&k[i+5].id==='delBoard'&&k[i+6].tagName==='HR'&&[1,2,3,4,5].every(j=>!k[i+j].querySelector('svg'))&&document.querySelectorAll('#boardList .bM').length>0}"))
   check('Kein Hinweistext auf der Tafel',pg.locator('#hint').count()==0)
   # Optionsleiste je Werkzeug
-  pg.click('#tools [data-tool="stifte"]'); pg.wait_for_timeout(150)
+  werkzeug(pg,'pen'); pg.wait_for_timeout(150)
   check('Stift: Farbe, Stärke, Spitze oben',pg.locator('#props .pg>b').all_inner_texts()[:3]==['FARBE','STÄRKE','SPITZE'] or [t.upper() for t in pg.locator('#props .pg>b').all_inner_texts()][:3]==['STIFTFARBE','STÄRKE','PINSELFORM'])
   pg.click('#tools [data-tool="shape"]'); pg.wait_for_timeout(150)
   check('Form ohne Auswahl: Hinweis',pg.locator('#props .optHint').count()==1)

@@ -24,7 +24,7 @@ try:
   pg.tap('#pbMore'); pg.wait_for_timeout(200)
   check('„Mehr“ öffnet das Blatt',pg.is_visible('#moreSheet [data-tool="pinsel"]') and pg.is_visible('#moreSheet [data-ms="help"]'))
   pg.tap('#moreSheet [data-tool="pinsel"]'); pg.wait_for_timeout(150)
-  check('Pinsel aus „Mehr“ gewählt, „Mehr“ markiert',pg.is_hidden('#moreSheet') and pg.evaluate("document.getElementById('pbMore').classList.contains('on')") and pg.get_attribute('#tools [data-tool="pinsel"]','aria-pressed')=='true')
+  check('Pinsel aus „Mehr“ gewählt, „Mehr“ markiert',pg.is_hidden('#moreSheet') and pg.evaluate("document.getElementById('pbMore').classList.contains('on')") and pg.get_attribute('#tools [data-wz-btn]','aria-pressed')=='true')
   pg.tap('#phoneBar [data-tool="select"]'); pg.tap('#pbMore'); pg.tap('#moreSheet [data-ms="files"]'); pg.wait_for_timeout(250)
   check('„Boards“ öffnet die Datei-Leiste als Blatt',pg.is_visible('#menu [data-m="new"]') and pg.evaluate("document.getElementById('menu').getBoundingClientRect().width")>=388)
   pg.mouse.click(200,120); pg.wait_for_timeout(200)

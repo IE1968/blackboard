@@ -339,6 +339,7 @@ function setTool(t){
   if(t==='stifte') t=uiCfg.penVar||'pen'; else if(t==='pinsel') t=uiCfg.brushVar||'bristle';
   if(liveRO()&&t!=='pan') t='pan';
   const g=toolGrp(t); if(g==='stifte'&&uiCfg.penVar!==t) setUi({penVar:t}); if(g==='pinsel'&&uiCfg.brushVar!==t) setUi({brushVar:t});
+  if(isWz(t)&&uiCfg.wzTool!==t) setUi({wzTool:t});
   tool=t; if(DRAW[t]) drawTool=t; svg.setAttribute('class','t-'+t+(g?' t-'+g:''));
   document.querySelectorAll('#tools .tb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===t||!!g&&b.dataset.tool===g)); drawBtnSync(); if(typeof phoneSync==='function') try{ phoneSync(); }catch(e){}
   if(t!=='select'&&t!=='shape'&&sel.size){ sel.clear(); render(); }

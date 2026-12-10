@@ -2,7 +2,7 @@
 import sys,os,math; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from hilfe import *
 from playwright.sync_api import sync_playwright
 def zeige(pg,k):
-  pg.click('#tools [data-instr-btn]'); pg.wait_for_timeout(120); pg.click(f'#drawPop [data-instr="{k}"]'); pg.wait_for_timeout(150)
+  werkzeug(pg,instr=k)
 def zieh(pg,pts,steps=4):
   pg.mouse.move(*pts[0]); pg.mouse.down()
   for q in pts[1:]: pg.mouse.move(*q,steps=steps)
@@ -13,13 +13,13 @@ try:
  with sync_playwright() as p:
   br=p.chromium.launch(executable_path=CHROME); pg=br.new_page(viewport={'width':1440,'height':900}); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)))
   pg.goto(URL); pg.wait_for_timeout(700); leeren(pg); pg.keyboard.press('Escape')
-  pg.click('#tools [data-instr-btn]'); pg.wait_for_timeout(120)
-  check('Werkzeuge: Auswahl mit fünf Werkzeugen',pg.locator('#drawPop [data-instr] span').all_inner_texts()[:5]==['Lineal','Geodreieck','Winkelmesser','Zirkel','Schablone'])
+  pg.click('#tools [data-wz-btn]'); pg.wait_for_timeout(120)
+  check('Werkzeuge: Lineal und Co. mit fünf Werkzeugen',pg.locator('#drawPop [data-instr] span').all_inner_texts()[:5]==['Lineal','Geodreieck','Winkelmesser','Zirkel','Schablone'])
   pg.click('#drawPop [data-instr="lineal"]'); pg.wait_for_timeout(150)
-  check('Lineal erscheint, Knopf gedrückt',pg.locator('#instr [data-ih="move"]').count()==1 and pg.get_attribute('#tools [data-instr-btn]','aria-pressed')=='true')
+  check('Lineal erscheint, Auswahl schließt',pg.locator('#instr [data-ih="move"]').count()==1 and pg.is_hidden('#drawPop'))
   B=pg.locator('#instr rect[data-ih="move"]').bounding_box()
   # Kugelschreiber, wackliger Strich nah an der oberen Kante (knapp darüber) -> exakt gerade
-  pg.click('#tools [data-tool="stifte"]'); pg.wait_for_timeout(80); pg.click('#drawPop [data-var="pen"]')
+  werkzeug(pg,'pen')
   x0,y0=B['x']+40,B['y']-8
   zieh(pg,[(x0,y0)]+[(x0+i*25,y0-6+(i%3)*5) for i in range(1,14)])
   P=letzter(pg)['pts']; ys=[q[1] for q in P]
@@ -42,7 +42,7 @@ try:
   deg=pg.locator('#instr .iDeg').text_content()
   check('Drehen rastet bei 30° ein und zeigt den Winkel',deg=='30°',deg)
   pg.keyboard.press('Escape'); pg.keyboard.press('l'); pg.wait_for_timeout(100)
-  check('Taste L blendet aus',pg.locator('#instr *').count()==0 and pg.get_attribute('#tools [data-instr-btn]','aria-pressed')=='false')
+  check('Taste L blendet aus',pg.locator('#instr *').count()==0)
   pg.keyboard.press('l'); pg.wait_for_timeout(100); check('Taste L zeigt das zuletzt genutzte wieder (gleiche Lage)',pg.locator('#instr .iDeg').text_content()=='30°')
   # Zirkel: Strich nah am Kreis wird rund
   leeren(pg); pg.keyboard.press('Escape'); zeige(pg,'zirkel')
@@ -52,7 +52,7 @@ try:
   zieh(pg,[(hx,hy),(hx+90,hy)],steps=10)   # Radius größer ziehen
   zl=pg.locator('#instr .iDeg').text_content(); check('Zirkel: Radius aufziehen zeigt cm',zl.startswith('r = ') and zl.endswith(' cm'),zl)
   h=pg.locator('#instr [data-ih="rad"] circle').first.bounding_box(); R2=math.hypot(h['x']+h['width']/2-ccx,h['y']+h['height']/2-ccy)
-  pg.click('#tools [data-tool="stifte"]'); pg.wait_for_timeout(80); pg.keyboard.press('Escape')
+  werkzeug(pg,'pen')
   pts=[(ccx+(R2+6*((i%2)*2-1))*math.cos(math.radians(-60+i*8)),ccy+(R2+6*((i%2)*2-1))*math.sin(math.radians(-60+i*8))) for i in range(25)]
   zieh(pg,pts,steps=3)
   P=letzter(pg)['pts']; cxw=sum(q[0] for q in P)/len(P)
@@ -70,10 +70,10 @@ try:
   check('Winkelmesser: Schenkel auf 90°',pg.locator('#instr .iDeg').text_content()=='90°',pg.locator('#instr .iDeg').text_content())
   zeige(pg,'geo'); check('Geodreieck erscheint',pg.locator('#instr path[data-ih="move"]').count()==1)
   # Schablone: Strich nah am Stern-Umriss folgt dem Stern mit spitzen Zacken
-  zeige(pg,'schablone'); check('Menü heißt „Werkzeuge“, Schablone erscheint',pg.locator('#tools [data-instr-btn] span').inner_text()=='Werkzeuge' and pg.locator('#instr path[data-ih="move"]').count()==1)
+  zeige(pg,'schablone'); check('Menü heißt „Werkzeuge“, Schablone erscheint',pg.locator('#tools [data-wz-btn] span').inner_text()=='Werkzeuge' and pg.locator('#instr path[data-ih="move"]').count()==1)
   b=pg.locator('#instr path[data-ih="move"]').bounding_box(); k=b['width']/(17*37.8)
   sx,sy=b['x']+b['width']/2+6.4*37.8*k, b['y']+(2.15*37.8+0.06*1.15*37.8)*k; R=1.15*37.8*k
-  pg.click('#tools [data-tool="stifte"]'); pg.wait_for_timeout(80); pg.keyboard.press('Escape')
+  werkzeug(pg,'pen')
   pts=[(sx+R*0.8*math.cos(math.radians(-90+i*11)),sy+R*0.8*math.sin(math.radians(-90+i*11))) for i in range(34)]
   zieh(pg,pts,steps=3)
   P=letzter(pg)['pts']; cw=sum(q[0] for q in P)/len(P); ch=sum(q[1] for q in P)/len(P); d=[math.hypot(q[0]-cw,q[1]-ch) for q in P]

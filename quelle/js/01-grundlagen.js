@@ -36,6 +36,7 @@ const PENS={
   brush:{n:'Pinsel',g:null,ps:{stroke:INK,sw:12,tip:'round'},W:[4,8,12,18,26]}   /* älterer Pinsel: alte Striche und Live-Partner mit älterer Version */
 };
 const GROUPS_DRAW={stifte:['pencil','pen','fountain','smart'],pinsel:['water','bristle','chalk','callig','spray']};
+const WZ_TOOLS=[...GROUPS_DRAW.stifte,...GROUPS_DRAW.pinsel,'marker','erase'], isWz=t=>WZ_TOOLS.includes(t);   /* alles unter dem Knopf „Werkzeuge“ */
 const PATH_TOOLS=Object.keys(PENS).filter(k=>k!=='smart');
 const WIDTHS={shape:[1,2,3,5,8]}; for(const k in PENS) WIDTHS[k]=PENS[k].W;
 const DRAW={}; for(const k in PENS) if(k!=='brush') DRAW[k]=PENS[k].n;
